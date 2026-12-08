@@ -16,8 +16,7 @@ function seriesCheck(rows) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(row.start) || !/^\d{4}-\d{2}-\d{2}$/.test(row.end) || row.end < row.start ||
         !Number.isFinite(Date.parse(row.end)) || !Number.isFinite(Date.parse(row.start))) return 'dates';
     if (![row.offset,row.shortfall].every(n=>Number.isSafeInteger(n) && n>=0)) return 'number';
-    if (i && sorted[i-1].end >= row.start) return 'overlap';
-    if (Date.parse(row.end)>yearEnd(sorted[0].start)) return 'year';
+    if (i && (sorted[i-1].end > row.start || sorted[i-1].start === row.start)) return 'overlap';
   }
   return '';
 }
@@ -40,7 +39,6 @@ function renderSeries(lang) {
   const errors={
     dates:t('Sprawdź datę początku i końca.','Check the start and end dates.'),
     overlap:t('Daty pokrywają się z innym rozliczeniem.','These dates overlap another settlement.'),
-    year:t('Wybierz okresy mieszczące się w kolejnych 12 miesiącach.','Choose periods within one consecutive 12-month window.'),
     number:t('Wpisz nieujemne kWh z maksymalnie dwoma miejscami po przecinku.','Enter nonnegative kWh with up to two decimal places.')
   };
   document.getElementById('series-error').textContent=errors[seriesError] || '';
@@ -52,10 +50,11 @@ function renderSeries(lang) {
   list.replaceChildren();
   if (!periods.length) return;
   let covered=0, shortfall=0, days=0;
-  for (const row of periods) {
+  for (const [i,row] of periods.entries()) {
     covered+=row.offset;
     shortfall+=row.shortfall;
     days+=(Date.parse(row.end)-Date.parse(row.start))/day+1;
+    if (i && periods[i-1].end === row.start) days--;
     const entry=el('article','');
     entry.className='period-entry';
     entry.append(el('strong',date(row.start)+' – '+date(row.end)));
@@ -76,8 +75,13 @@ function renderSeries(lang) {
     remove.onclick=()=>{periods=periods.filter(p=>p!==row);if(editing===row.start)clearEntry();saveSeries();renderSeries(lang);};
     entry.append(edit,remove);list.append(entry);
   }
-  const span=(yearEnd(periods[0].start)-Date.parse(periods[0].start))/day+1;
-  summary.append(el('h3',days===span?t('Pełne 12 miesięcy','Full 12 months'):t('Niepełny rok','Partial year')),el('p',number(days)+' / '+number(span)+t(' dni rozliczonych',' days accounted for')));
+  const first=periods[0].start, last=periods[periods.length-1].end;
+  const span=(Date.parse(last)-Date.parse(first))/day+1;
+  let heading=t('Niepełny rok','Partial year');
+  if (Date.parse(last)>yearEnd(first)) heading=t('Suma wybranych okresów','Selected periods combined');
+  else if (Date.parse(last)===yearEnd(first) && days===span) heading=t('Pełne 12 miesięcy','Full 12 months');
+  summary.append(el('h3',heading),el('p',date(first)+' – '+date(last)+' · '+number(days)+t(' dni rozliczonych',' days accounted for')));
+  if (days<span) summary.append(el('p',t('Dni bez rozliczenia: ','Days without a settlement: ')+number(span-days)));
   const imports=covered+shortfall;
   summary.append(el('strong',t('Opust pokrył ','Solar credit covered ')+number(covered/100)+' kWh'+(imports?' ('+number(100*covered/imports)+'%)':'')+t('. Pozostały pobór: ','. Billable imports: ')+number(shortfall/100)+' kWh.'));
 }
