@@ -22,11 +22,15 @@ html[lang=pl] span[lang=en],html[lang=en] span[lang=pl]{display:none}
 #series-form{max-width:740px;margin:26px auto 40px;padding:clamp(18px,4vw,36px)}#series-form fieldset{border:0;min-width:0;margin:16px 0;padding:0}
 #series-form legend{font-size:clamp(22px,3vw,30px);letter-spacing:-.04em;font-weight:650}#series-form label{margin:18px 0}#series-form input{width:min(100%,360px);display:block;padding:10px}#step-label{color:#486333;font-size:14px}.actions{display:flex;flex-wrap:wrap;gap:8px}.inline-edit{padding:3px 8px;text-decoration:underline;background:transparent;color:#36532c}#report{margin-top:24px}.invoice-cost-bar{height:16px;border-radius:4px;background:linear-gradient(to right,#91b867 0 var(--energy-share),#496981 var(--energy-share) 100%);margin:8px 0}.stock-fill{background:#89ae61;height:100%;border-radius:4px}
 #series-summary:not(:empty){display:block;background:white;padding:clamp(16px,3vw,30px)}#series-summary>small{color:#515c4f}.invoice-details{padding:16px;background:#fff;border:1px solid #d5dccf;border-radius:12px}#annual:has(#report:not([hidden]))>h1,#annual:has(#report:not([hidden]))>p{display:none}
-.grid-split{border-top:1px solid #d5dccf;margin-top:12px;padding:clamp(20px,4vw,48px) 0}
-.grid-split h3{text-align:center;font-size:clamp(22px,4vw,46px);letter-spacing:-.04em}
-.grid-split>p{text-align:center;margin:8px 0 24px;font-size:clamp(16px,2.4vw,26px)}
-.grid-split-bar{height:clamp(22px,4vw,44px);border-radius:100px;background:linear-gradient(to right,#598142 0 var(--covered),#bc3441 var(--covered) 100%)}
-.grid-split-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:center;margin-top:14px}
-.grid-split-legend strong{display:block;color:#416930;font-size:clamp(20px,3.8vw,48px);letter-spacing:-.045em}
-.grid-split-legend>div:last-child strong{color:#b22838}
 #series-list .period-track{background:#bc3441}
+
+#series-summary:not(:empty){background:#fffcf6}
+.purchase-hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px}
+.purchase-hero h3{font-size:clamp(23px,3.8vw,48px);letter-spacing:-.05em;line-height:1.12}
+.purchase-hero strong{display:block;color:#b22838;font-size:clamp(38px,5.9vw,78px);letter-spacing:-.06em;line-height:1.14;margin:12px 0}
+.purchase-hero p{font-size:clamp(15px,1.8vw,22px)}
+.purchase-hero img{width:100%;height:auto;mix-blend-mode:multiply}
+.energy-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0 24px}
+.energy-facts>div+div{border-left:1px solid #d5dccf;padding-left:16px}
+.energy-facts strong{display:block;color:#315b2d;font-size:clamp(19px,2.8vw,34px);line-height:1.25}
+@media(max-width:620px){.purchase-hero{grid-template-columns:1fr}.purchase-hero img{max-width:320px;justify-self:center}.energy-facts{grid-template-columns:1fr;gap:10px}.energy-facts>div+div{border:0;padding:0}.energy-facts>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}}

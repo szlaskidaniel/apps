@@ -138,30 +138,35 @@ function renderSeries(lang) {
     button.onclick=()=>{editInvoice(missing,3);seriesForm.elements[field].focus();};
     card.append(button);
   }
-  const produced=el('p',t('Produkcja paneli: ','Panel generation: ')+(optionalTotal('generation')??t('Nie podano','Not entered')));
-  offerMissing('generation',t('Dodaj produkcję','Add generation'),produced);
-  const imports=covered+shortfall;
   const panel=el('section','');
-  panel.className='grid-split';
-  panel.append(el('h3',t('Skąd pokryto pobór z sieci?','How was your grid use covered?')),
-    el('p',t('Z sieci pobrano ','You drew ')+number(imports/100)+t(' kWh',' kWh from the grid')));
-  const bar=el('div','');
-  bar.className='grid-split-bar';
-  bar.setAttribute('aria-hidden','true');
-  bar.hidden=imports===0;
-  bar.style.setProperty('--covered', (imports?100*covered/imports:0)+'%');
-  const legend=el('div','');
-  legend.className='grid-split-legend';
-  for(const [label,value] of [[t('Pokrył opust','Covered by solar credit'),covered],[t('Do kupienia','You had to buy'),shortfall]]){
-    const column=el('div','');
-    column.append(el('span',label),el('strong',number(value/100)+' kWh'));
-    legend.append(column);
+  panel.className='purchase-hero';
+  const message=el('div','');
+  message.append(el('h3',t('Trzeba było kupić','You had to buy')),
+    el('strong',number(shortfall/100)+' kWh'),
+    el('p',t('Tyle zabrakło po rozliczeniu opustu.','This was your shortfall after solar credit.')));
+  const house=document.createElement('img');
+  house.src='gridnote/solar-home.webp';
+  house.alt='';
+  house.width=800;
+  house.height=533;
+  panel.append(message,house);
+  const facts=el('div','');
+  facts.className='energy-facts';
+  const values=[
+    [t('Produkcja paneli','Panel generation'),optionalTotal('generation')??t('Nie podano','Not entered')],
+    [t('Pobór z sieci','Grid imports'),number((covered+shortfall)/100)+' kWh'],
+    [t('Pokryte opustem','Covered by solar credit'),number(covered/100)+' kWh']
+  ];
+  for (const [label,value] of values) {
+    const fact=el('div','');
+    fact.append(el('span',label),el('strong',value));
+    facts.append(fact);
   }
-  panel.append(bar,legend);
+  offerMissing('generation',t('Dodaj produkcję','Add generation'),facts.firstChild);
   const cost=optionalTotal('cost');
   const costLine=el('small',cost?t('Koszt samej energii: ','Energy supply charge: ')+cost:'');
   offerMissing('cost',t('Dodaj koszt energii','Add energy charge'),costLine);
-  summary.append(produced,panel,costLine,caption);
+  summary.append(panel,facts,costLine,caption);
 }
 seriesForm.onsubmit=event=>{
   event.preventDefault();
