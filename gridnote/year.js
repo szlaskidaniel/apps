@@ -15,12 +15,31 @@ function seriesCheck(rows) {
   for (const [i,row] of sorted.entries()) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(row.start) || !/^\d{4}-\d{2}-\d{2}$/.test(row.end) || row.end < row.start ||
         !Number.isFinite(Date.parse(row.end)) || !Number.isFinite(Date.parse(row.start))) return 'dates';
-    if (![row.offset,row.shortfall,row.generation ?? 0,row.cost ?? 0].every(n=>Number.isSafeInteger(n) && n>=0)) return 'number';
+    if (![row.offset,row.shortfall,...['generation','cost','gross','pay','remaining','settled'].map(k=>row[k] ?? 0)].every(n=>Number.isSafeInteger(n) && n>=0)) return 'number';
     if (i && (sorted[i-1].end > row.start || sorted[i-1].start === row.start)) return 'overlap';
   }
   return '';
 }
 if (!Array.isArray(periods) || periods.some(row=>!row || typeof row.start!=='string') || seriesCheck(periods)) periods=[];
+const extras=['generation','cost','gross','pay','remaining','settled'];
+const get=id=>document.getElementById(id);
+let step=periods.length?0:1;
+let lang='pl';
+try {if(localStorage.getItem('gridnote-language')==='en')lang='en';} catch {}
+function showStep(next) {
+  step=next;
+  seriesError='';
+  renderSeries(lang);
+  const target=next?seriesForm.querySelector('fieldset:not([hidden]) input'):get('report').querySelector('h2');
+  target.tabIndex=next?0:-1;
+  target.focus();
+}
+function editInvoice(row, next=1) {
+  editing=row.start;
+  for(const name of ['start','end']) seriesForm.elements[name].value=row[name];
+  for(const name of ['offset','shortfall',...extras]) seriesForm.elements[name].value=row[name]==null?'':row[name]/100;
+  showStep(next);
+}
 function saveSeries() {
   try {sessionStorage.setItem(seriesKey,JSON.stringify(periods));} catch {}
 }
@@ -28,6 +47,7 @@ function clearEntry() {
   editing=null;
   seriesError='';
   seriesForm.reset();
+  seriesForm.querySelector('details').open=false;
 }
 function renderSeries(lang) {
   const pl=lang==='pl';
@@ -39,11 +59,20 @@ function renderSeries(lang) {
   const errors={
     dates:t('Sprawdź datę początku i końca.','Check the start and end dates.'),
     overlap:t('Daty pokrywają się z innym rozliczeniem.','These dates overlap another settlement.'),
+    cost:t('Koszt okresu musi obejmować koszt energii czynnej.','Period charges must include the energy supply charge.'),
     number:t('Wpisz wartości nieujemne z maksymalnie dwoma miejscami po przecinku.','Enter nonnegative values with up to two decimal places.')
   };
   document.getElementById('series-error').textContent=errors[seriesError] || '';
-  document.getElementById('series-save').textContent=editing===null?t('Dodaj okres','Add period'):t('Zapisz zmiany','Save changes');
-  document.getElementById('series-cancel').hidden=editing===null;
+  const isReport=step===0;
+  seriesForm.hidden=isReport;
+  get('report').hidden=!isReport;
+  get('step-label').textContent=t('Krok ','Step ')+step+t(' z 3',' of 3')+' · '+(editing ? editing+' – '+periods.find(row=>row.start===editing)?.end : t('Faktura ','Invoice ')+(periods.length+1));
+  for(const group of seriesForm.querySelectorAll('fieldset'))group.hidden=Number(group.dataset.step)!==step;
+  get('back').hidden=step<=1;
+  get('advance').hidden=step===3;
+  get('finish').hidden=step!==3;
+  get('another').hidden=step!==3;
+  get('cancel').hidden=!periods.length;
   const summary=document.getElementById('series-summary');
   const list=document.getElementById('series-list');
   summary.replaceChildren();
@@ -67,13 +96,25 @@ function renderSeries(lang) {
     }
     entry.append(el('p',t('Pokryte opustem','Covered by solar credit')+' · '+number(row.offset/100)+' kWh  /  '+t('Pozostały pobór','Billable imports')+' · '+number(row.shortfall/100)+' kWh'));
     const edit=el('button',t('Edytuj','Edit')), remove=el('button',t('Usuń','Remove'));
-    edit.onclick=()=>{
-      editing=row.start;seriesError='';
-      for(const field of ['start','end','offset','shortfall']) seriesForm.elements[field].value=field==='start'||field==='end'?row[field]:row[field]/100;
-      for (const field of ['generation','cost']) seriesForm.elements[field].value=row[field]==null?'':row[field]/100;
-      renderSeries(lang);seriesForm.elements.start.focus();
-    };
-    remove.onclick=()=>{periods=periods.filter(p=>p!==row);if(editing===row.start)clearEntry();saveSeries();renderSeries(lang);};
+    edit.onclick=()=>editInvoice(row);
+    remove.onclick=()=>{periods=periods.filter(p=>p!==row);clearEntry();saveSeries();showStep(periods.length?0:1);};
+    if(row.gross!=null && row.cost!=null){
+      entry.append(el('p',t('Energia czynna','Energy supply')+' · '+number(row.cost/100)+' PLN / '+t('Dystrybucja i opłaty','Distribution and fees')+' · '+number((row.gross-row.cost)/100)+' PLN'));
+      if(row.gross>0){
+        const bar=el('div','');bar.className='invoice-cost-bar';
+        bar.style.setProperty('--energy-share',100*row.cost/row.gross+'%');entry.append(bar);
+      }
+    } else if(row.gross!=null) entry.append(el('p',t('Koszt okresu','Period charges')+' · '+number(row.gross/100)+' PLN'));
+    if(row.pay!=null)entry.append(el('strong',t('Do zapłaty','Amount due')+' · '+number(row.pay/100)+' PLN'));
+    if(row.remaining!=null){
+      entry.append(el('p',t('Magazyn na koniec okresu','Closing export balance')+' · '+number(row.remaining/100)+' kWh'));
+      if(row.remaining===0 || row.settled!=null){
+        const battery=el('div',''),fill=el('div','');
+        battery.className='battery';fill.className='stock-fill';
+        fill.style.width=(row.remaining?100*row.remaining/(row.remaining+row.settled):0)+'%';
+        battery.append(fill);entry.append(battery);
+      }
+    }
     entry.append(edit,remove);list.append(entry);
   }
   const first=periods[0].start, last=periods[periods.length-1].end;
@@ -89,9 +130,16 @@ function renderSeries(lang) {
     ['cost',t('Koszt energii czynnej brutto','Billed energy supply charge'),t('zł','PLN')]
   ]) {
     const known=periods.filter(row=>row[field]!=null);
-    const value=known.length ? number(known.reduce((sum,row)=>sum+row[field],0)/100)+' '+unit : '—';
-    const count=known.length===periods.length?'':' ('+known.length+'/'+periods.length+t(' okresów',' periods')+')';
-    info.append(el('p',label+' · '+value+count));
+    const line=el('p',label+' · '+(known.length ? number(known.reduce((sum,row)=>sum+row[field],0)/100)+' '+unit : t('Nie podano','Not entered')));
+    if(known.length<periods.length){
+      if(known.length)line.append(' '+t('(suma częściowa)','(partial total)'));
+      const missing=periods.find(row=>row[field]==null);
+      const add=el('button',t('Uzupełnij','Add value'));
+      add.className='inline-edit';
+      add.onclick=()=>{editInvoice(missing,3);seriesForm.elements[field].focus();};
+      line.append(' ',add);
+    }
+    info.append(line);
   }
   const imports=covered+shortfall;
   const chart=el('div','');
@@ -118,12 +166,31 @@ seriesForm.onsubmit=event=>{
     return /^\d{1,9}(\.\d{1,2})?$/.test(v)?Math.round(Number(v)*100):NaN;
   };
   const entry={start:values.get('start'),end:values.get('end'),offset:hundredths('offset'),shortfall:hundredths('shortfall')};
-  for (const field of ['generation','cost']) {
+  for (const field of (step===3?extras:[])) {
     if (values.get(field).trim()) entry[field]=hundredths(field);
   }
+  if(step===1){entry.offset=0;entry.shortfall=0;}
   const next=[...periods.filter(row=>row.start!==editing),entry].sort((a,b)=>a.start.localeCompare(b.start));
   seriesError=seriesCheck(next);
-  if (!seriesError) {periods=next;saveSeries();clearEntry();}
-  renderSeries(document.documentElement.lang);
+  if(!seriesError && entry.cost!=null && entry.gross!=null && entry.cost>entry.gross)seriesError='cost';
+  if(seriesError){renderSeries(lang);return;}
+  if(step<3){showStep(step+1);return;}
+  periods=next;saveSeries();clearEntry();showStep(event.submitter?.id==='another'?1:0);
 };
-document.getElementById('series-cancel').onclick=()=>{clearEntry();renderSeries(document.documentElement.lang);};
+get('back').onclick=()=>showStep(step-1);
+get('cancel').onclick=()=>{clearEntry();showStep(0);};
+get('add').onclick=()=>{clearEntry();showStep(1);};
+function applyLanguage() {
+  document.documentElement.lang=lang;
+  document.title=lang==='pl'?'Gridnote | Rozliczenie energii':'Gridnote | Solar settlement';
+  for(const button of document.querySelectorAll('[data-language]')){
+    button.setAttribute('aria-pressed',String(button.dataset.language===lang));
+    button.onclick=()=>{
+      lang=button.dataset.language;
+      try{localStorage.setItem('gridnote-language',lang);}catch{}
+      applyLanguage();
+    };
+  }
+  renderSeries(lang);
+}
+applyLanguage();
