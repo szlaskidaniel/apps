@@ -192,7 +192,7 @@ get('cancel').onclick=()=>{clearEntry();showStep(0);};
 get('add').onclick=()=>{clearEntry();showStep(1);};
 function applyLanguage() {
   document.documentElement.lang=lang;
-  document.title=lang==='pl'?'Gridnote | Rozliczenie energii':'Gridnote | Solar settlement';
+  document.title=lang==='pl'?'Bilans Prosumenta | Rozliczenie energii':'Bilans Prosumenta | Solar settlement';
   for(const button of document.querySelectorAll('[data-language]')){
     button.setAttribute('aria-pressed',String(button.dataset.language===lang));
     button.onclick=()=>{

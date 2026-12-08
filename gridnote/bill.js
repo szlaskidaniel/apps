@@ -62,7 +62,7 @@ function render() {
   const locale = pl ? 'pl-PL' : 'en-GB';
   document.documentElement.lang = language;
   renderSeries(language);
-  document.title = pl ? 'Gridnote | Skąd ta dopłata?' : 'Gridnote | Why the extra charge?';
+  document.title = pl ? 'Bilans Prosumenta | Skąd ta dopłata?' : 'Bilans Prosumenta | Why the extra charge?';
   document.querySelector('.languages').setAttribute('aria-label', pl ? 'Język' : 'Language');
   document.querySelector('.close').setAttribute('aria-label', pl ? 'Zamknij' : 'Close');
   for (const button of document.querySelectorAll('[data-language]')) {
