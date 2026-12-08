@@ -135,6 +135,7 @@ byId('copy-invoice').onclick = () => {
   clearEntry();
   seriesForm.elements.offset.value = result.covered ?? '';
   seriesForm.elements.shortfall.value = result.units / 100;
+  seriesForm.elements.cost.value = result.energy / 100;
   renderSeries(language);
   seriesForm.elements.start.focus();
 };

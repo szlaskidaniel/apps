@@ -15,7 +15,7 @@ function seriesCheck(rows) {
   for (const [i,row] of sorted.entries()) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(row.start) || !/^\d{4}-\d{2}-\d{2}$/.test(row.end) || row.end < row.start ||
         !Number.isFinite(Date.parse(row.end)) || !Number.isFinite(Date.parse(row.start))) return 'dates';
-    if (![row.offset,row.shortfall].every(n=>Number.isSafeInteger(n) && n>=0)) return 'number';
+    if (![row.offset,row.shortfall,row.generation ?? 0,row.cost ?? 0].every(n=>Number.isSafeInteger(n) && n>=0)) return 'number';
     if (i && (sorted[i-1].end > row.start || sorted[i-1].start === row.start)) return 'overlap';
   }
   return '';
@@ -39,7 +39,7 @@ function renderSeries(lang) {
   const errors={
     dates:t('Sprawdź datę początku i końca.','Check the start and end dates.'),
     overlap:t('Daty pokrywają się z innym rozliczeniem.','These dates overlap another settlement.'),
-    number:t('Wpisz nieujemne kWh z maksymalnie dwoma miejscami po przecinku.','Enter nonnegative kWh with up to two decimal places.')
+    number:t('Wpisz wartości nieujemne z maksymalnie dwoma miejscami po przecinku.','Enter nonnegative values with up to two decimal places.')
   };
   document.getElementById('series-error').textContent=errors[seriesError] || '';
   document.getElementById('series-save').textContent=editing===null?t('Dodaj okres','Add period'):t('Zapisz zmiany','Save changes');
@@ -70,6 +70,7 @@ function renderSeries(lang) {
     edit.onclick=()=>{
       editing=row.start;seriesError='';
       for(const field of ['start','end','offset','shortfall']) seriesForm.elements[field].value=field==='start'||field==='end'?row[field]:row[field]/100;
+      for (const field of ['generation','cost']) seriesForm.elements[field].value=row[field]==null?'':row[field]/100;
       renderSeries(lang);seriesForm.elements.start.focus();
     };
     remove.onclick=()=>{periods=periods.filter(p=>p!==row);if(editing===row.start)clearEntry();saveSeries();renderSeries(lang);};
@@ -80,19 +81,46 @@ function renderSeries(lang) {
   let heading=t('Niepełny rok','Partial year');
   if (Date.parse(last)>yearEnd(first)) heading=t('Suma wybranych okresów','Selected periods combined');
   else if (Date.parse(last)===yearEnd(first) && days===span) heading=t('Pełne 12 miesięcy','Full 12 months');
-  summary.append(el('h3',heading),el('p',date(first)+' – '+date(last)+' · '+number(days)+t(' dni rozliczonych',' days accounted for')));
-  if (days<span) summary.append(el('p',t('Dni bez rozliczenia: ','Days without a settlement: ')+number(span-days)));
+  const info=el('div','');
+  info.append(el('h3',heading),el('p',date(first)+' – '+date(last)+' · '+number(days)+t(' dni rozliczonych',' days accounted for')));
+  if (days<span) info.append(el('p',t('Dni bez rozliczenia: ','Days without a settlement: ')+number(span-days)));
+  for (const [field,label,unit] of [
+    ['generation',t('Produkcja z falownika','Inverter generation'),'kWh'],
+    ['cost',t('Koszt energii czynnej brutto','Billed energy supply charge'),t('zł','PLN')]
+  ]) {
+    const known=periods.filter(row=>row[field]!=null);
+    const value=known.length ? number(known.reduce((sum,row)=>sum+row[field],0)/100)+' '+unit : '—';
+    const count=known.length===periods.length?'':' ('+known.length+'/'+periods.length+t(' okresów',' periods')+')';
+    info.append(el('p',label+' · '+value+count));
+  }
   const imports=covered+shortfall;
-  summary.append(el('strong',t('Opust pokrył ','Solar credit covered ')+number(covered/100)+' kWh'+(imports?' ('+number(100*covered/imports)+'%)':'')+t('. Pozostały pobór: ','. Billable imports: ')+number(shortfall/100)+' kWh.'));
+  const chart=el('div','');
+  chart.className='series-chart';
+  chart.append(el('strong',t('Pobór z sieci łącznie','Combined grid imports')+' · '+number(imports/100)+' kWh'));
+  if (imports) {
+    const arc=el('div','');
+    arc.className='arc';
+    arc.setAttribute('aria-hidden','true');
+    arc.style.setProperty('--sweep',180*covered/imports+'deg');
+    chart.append(arc);
+  }
+  for (const [label,value] of [[t('Pokryte opustem','Covered by solar credit'),covered],[t('Pozostały pobór','Billable imports'),shortfall]]) {
+    const item=el('p',label+' · '+number(value/100)+' kWh'+(imports?' ('+number(100*value/imports)+'%)':''));
+    chart.append(item);
+  }
+  summary.append(info,chart);
 }
 seriesForm.onsubmit=event=>{
   event.preventDefault();
   const values=new FormData(seriesForm);
-  const kWh=key=>{
+  const hundredths=key=>{
     const v=values.get(key).trim().replace(/\s/g,'').replace(',','.');
     return /^\d{1,9}(\.\d{1,2})?$/.test(v)?Math.round(Number(v)*100):NaN;
   };
-  const entry={start:values.get('start'),end:values.get('end'),offset:kWh('offset'),shortfall:kWh('shortfall')};
+  const entry={start:values.get('start'),end:values.get('end'),offset:hundredths('offset'),shortfall:hundredths('shortfall')};
+  for (const field of ['generation','cost']) {
+    if (values.get(field).trim()) entry[field]=hundredths(field);
+  }
   const next=[...periods.filter(row=>row.start!==editing),entry].sort((a,b)=>a.start.localeCompare(b.start));
   seriesError=seriesCheck(next);
   if (!seriesError) {periods=next;saveSeries();clearEntry();}
