@@ -122,26 +122,38 @@ function renderSeries(lang) {
   let heading=t('Niepełny rok','Partial year');
   if (Date.parse(last)>yearEnd(first)) heading=t('Suma wybranych okresów','Selected periods combined');
   else if (Date.parse(last)===yearEnd(first) && days===span) heading=t('Pełne 12 miesięcy','Full 12 months');
-  const info=el('div','');
-  info.append(el('h3',heading),el('p',date(first)+' – '+date(last)+' · '+number(days)+t(' dni rozliczonych',' days accounted for')));
-  if (days<span) info.append(el('p',t('Dni bez rozliczenia: ','Days without a settlement: ')+number(span-days)));
-  for (const [field,label,unit] of [
-    ['generation',t('Produkcja z falownika','Inverter generation'),'kWh'],
-    ['cost',t('Koszt energii czynnej brutto','Billed energy supply charge'),t('zł','PLN')]
-  ]) {
-    const known=periods.filter(row=>row[field]!=null);
-    const line=el('p',label+' · '+(known.length ? number(known.reduce((sum,row)=>sum+row[field],0)/100)+' '+unit : t('Nie podano','Not entered')));
-    if(known.length<periods.length){
-      if(known.length)line.append(' '+t('(suma częściowa)','(partial total)'));
-      const missing=periods.find(row=>row[field]==null);
-      const add=el('button',t('Uzupełnij','Add value'));
-      add.className='inline-edit';
-      add.onclick=()=>{editInvoice(missing,3);seriesForm.elements[field].focus();};
-      line.append(' ',add);
-    }
-    info.append(line);
+  const caption=el('small',heading+' · '+date(first)+' – '+date(last));
+  if(days<span) caption.append(' · '+number(span-days)+t(' dni bez faktury',' days without an invoice'));
+  const figures=el('div','');
+  figures.className='headline-figures';
+  function figure(label,value,note) {
+    const card=el('div','');
+    card.append(el('h3',label),el('strong',value),el('p',note));
+    figures.append(card);
+    return card;
   }
+  function optionalTotal(field) {
+    const known=periods.filter(row=>row[field]!=null);
+    if (!known.length) return null;
+    const partial=known.length<periods.length?t(' (suma częściowa)',' (partial total)'):'';
+    return number(known.reduce((sum,row)=>sum+row[field],0)/100)+(field==='cost'?t(' zł',' PLN'):' kWh')+partial;
+  }
+  function offerMissing(field,label,card) {
+    const missing=periods.find(row=>row[field]==null);
+    if (!missing) return;
+    const button=el('button',label);
+    button.className='inline-edit';
+    button.onclick=()=>{editInvoice(missing,3);seriesForm.elements[field].focus();};
+    card.append(button);
+  }
+  const produced=figure(t('Twoje panele wyprodukowały','Your panels generated'),optionalTotal('generation')??t('Nie podano','Not entered'),t('Produkcja z aplikacji falownika.','Production recorded by your inverter.'));
+  offerMissing('generation',t('Dodaj produkcję','Add generation'),produced);
   const imports=covered+shortfall;
+  figure(t('Pobrano z sieci','You drew from the grid'),number(imports/100)+' kWh',t('Dodatkowo dom zużywał energię bezpośrednio z paneli.','Solar used directly at home is additional.'));
+  const billed=figure(t('Do kupienia po opuście','You had to buy'),number(shortfall/100)+' kWh',t('Z poboru z sieci opust pokrył ','Solar credit covered ')+number(covered/100)+t(' kWh.',' kWh of your grid imports.'));
+  const cost=optionalTotal('cost');
+  if(cost) billed.append(el('p',t('Koszt samej energii: ','Energy supply charge: ')+cost));
+  offerMissing('cost',t('Dodaj koszt energii','Add energy charge'),billed);
   const chart=el('div','');
   chart.className='series-chart';
   chart.append(el('strong',t('Pobór z sieci łącznie','Combined grid imports')+' · '+number(imports/100)+' kWh'));
@@ -156,7 +168,9 @@ function renderSeries(lang) {
     const item=el('p',label+' · '+number(value/100)+' kWh'+(imports?' ('+number(100*value/imports)+'%)':''));
     chart.append(item);
   }
-  summary.append(info,chart);
+  const detail=el('details','');
+  detail.append(el('summary',t('Jak rozliczono pobór z sieci?','How was grid use settled?')),chart);
+  summary.append(caption,figures,detail);
 }
 seriesForm.onsubmit=event=>{
   event.preventDefault();
