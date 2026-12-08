@@ -192,7 +192,9 @@ get('cancel').onclick=()=>{clearEntry();showStep(0);};
 get('add').onclick=()=>{clearEntry();showStep(1);};
 function applyLanguage() {
   document.documentElement.lang=lang;
-  document.title=lang==='pl'?'Bilans Prosumenta | Rozliczenie energii':'Bilans Prosumenta | Solar settlement';
+  document.title=lang==='pl'?'Bilans Prosumenta – kalkulator rozliczenia fotowoltaiki PGE':'Bilans Prosumenta – PGE solar bill calculator';
+  const description=document.querySelector('meta[name=description]');
+  description.content=description.dataset[lang];
   for(const button of document.querySelectorAll('[data-language]')){
     button.setAttribute('aria-pressed',String(button.dataset.language===lang));
     button.onclick=()=>{
