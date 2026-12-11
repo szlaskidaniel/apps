@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="light-theme.css">
 <link rel="stylesheet" href="app-header.css">
-<link rel="stylesheet" href="gridnote/style.css?v=fc91fa61ee30"></head>
+<link rel="stylesheet" href="gridnote/style.css?v=20261211-glance"></head>
 <body class="site-light light-product">
 <header class="site-header app-site-header">
   <a class="brand app-brand" href="#top"><img class="brand-icon" src="gridnote/icon.svg" width="40" height="40" alt=""><span>Bilans Prosumenta</span></a>
@@ -26,6 +26,34 @@
   <p><span lang="pl">Pobór pokryty opustem → 800 &nbsp;·&nbsp; Pozostały pobór → 60</span><span lang="en">Covered by credit → 800 &nbsp;·&nbsp; Billable imports → 60</span></p>
 </figure>
 <label><span lang="pl">Pobór pokryty opustem (kWh)</span><span lang="en">Grid imports covered by credit (kWh)</span><small><span lang="pl">Pod tabelą eksportu: „Ilość rozliczonej energii pobranej”. Wpisz wynik po znaku =.</span><span lang="en">Below the export table, find “Ilość rozliczonej energii pobranej”. Copy the result after =.</span></small><input name="offset" type="text" required inputmode="decimal"></label><label><span lang="pl">Pozostały pobór (kWh)</span><span lang="en">Billable grid imports (kWh)</span><small><span lang="pl">Następny wiersz: „Pozostała do rozliczenia ilość energii pobranej”.</span><span lang="en">Use the next line, “Pozostała do rozliczenia ilość energii pobranej”.</span></small><input name="shortfall" type="text" required inputmode="decimal"></label></fieldset><fieldset data-step="3"><legend><span lang="pl">Co chcesz dodać do raportu?</span><span lang="en">What else would you like in the report?</span></legend><p><span lang="pl">Wszystkie pola w tym kroku są opcjonalne. Możesz od razu wyświetlić raport.</span><span lang="en">Every field in this step is optional. You can go straight to your report.</span></p><label><span lang="pl">Produkcja z falownika (kWh)</span><span lang="en">Inverter generation (kWh)</span><small><span lang="pl">W aplikacji falownika ustaw daty tej faktury i przepisz łączną produkcję PV. Jeśli jej nie znasz, zostaw pole puste.</span><span lang="en">In your inverter app, select the invoice dates and copy total PV generation. Leave this blank if unavailable.</span></small><input name="generation" type="text" inputmode="decimal"></label>
+<!-- Optional companion app recommendation -->
+<aside class="pv-companion">
+  <img class="pv-companion-icon"
+       src="images/glance-for-solis/Icon_white.jpg"
+       alt="" width="44" height="44" loading="lazy" decoding="async">
+  <div class="pv-companion-content">
+    <strong class="pv-companion-title">
+      <span lang="pl">Monitoruj swoją fotowoltaikę na co dzień</span>
+      <span lang="en">Keep track of your solar energy</span>
+    </strong>
+    <p class="pv-companion-description">
+      <span lang="pl">Glance for PV pozwala śledzić produkcję energii i poziom naładowania magazynu, również za pomocą widżetów.</span>
+      <span lang="en">Glance for PV lets you monitor solar generation and battery charge, including through convenient widgets.</span>
+    </p>
+    <a class="pv-companion-link" href="glance-for-solis.html" target="_blank" rel="noopener noreferrer">
+      <span lang="pl">Poznaj Glance for PV</span>
+      <span lang="en">Discover Glance for PV</span>
+      <span aria-hidden="true">↗</span>
+      <span class="pv-companion-sr" lang="pl">(otwiera się w nowej karcie)</span>
+      <span class="pv-companion-sr" lang="en">(opens in a new tab)</span>
+    </a>
+    <p class="pv-companion-note">
+      <span lang="pl">Opcjonalna aplikacja tego samego autora. Kalkulator pozostaje bezpłatny i nie wymaga instalowania aplikacji.</span>
+      <span lang="en">An optional app from the same developer. This calculator remains free and does not require the app.</span>
+    </p>
+  </div>
+</aside>
+
 <figure class="invoice-sample" id="sample-cost">
   <figcaption><span lang="pl">Przykład z fikcyjnymi danymi</span><span lang="en">Example with fictional figures</span></figcaption>
   <div class="invoice-paper" lang="pl"><table><thead><tr><th scope="col">Składnik opłat</th><th scope="col">Okres</th><th scope="col">Netto</th><th scope="col">Brutto</th></tr></thead><tbody><tr><td>Energia całodobowa</td><td>I 2025</td><td>10,00</td><td><mark>12,30</mark></td></tr><tr><td>Energia całodobowa</td><td>II 2025</td><td>12,50</td><td><mark>15,38</mark></td></tr><tr><td>Energia całodobowa</td><td>III 2025</td><td>7,50</td><td><mark>9,23</mark></td></tr><tr><td>Opłata sieciowa stała</td><td>I 2025</td><td>9,00</td><td>11,07</td></tr></tbody></table></div>
