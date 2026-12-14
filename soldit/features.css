@@ -1,143 +1,111 @@
-/* SoldIt feature previews */
-.light-product .soldit-demo {
-  overflow: hidden;
-  padding: 0;
+section:not(.hero) {
+  padding: clamp(58px, 6vw, 88px) 0;
+  border-top: 1px solid var(--line);
 }
+.section-title { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 14px }
+.section-title a { flex-shrink: 0 }
+h2 { font-size: clamp(40px, 4.7vw, 64px); text-wrap: balance }
+h3 { font-size: clamp(26px, 2.6vw, 36px); margin-bottom: 14px }
+article p { color: var(--muted); line-height: 1.65; font-size: 1.05rem }
+.text-link, details a { color: var(--mint); font-weight: 650 }
+.text-link:hover, details a:hover { color: white; text-decoration: underline }
+.text-link span { padding-left: 5px }
 
-.soldit-demo-copy {
-  padding: clamp(22px, 3vw, 32px);
-}
-
-.soldit-preview {
-  position: relative;
+.examples { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7%; margin-top: 32px }
+.preview {
   display: grid;
   place-items: center;
-  width: 100%;
-  aspect-ratio: 1.86;
-  border: 0;
-  padding: 0;
-  background: #c9ffde;
-  isolation: isolate;
+  position: relative;
+  aspect-ratio: 1.85;
+  margin-bottom: 24px;
+  background: radial-gradient(ellipse, #0f733f88, transparent 70%);
   cursor: zoom-in;
 }
-
-.soldit-preview::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: url("../images/soldit/glass-ribbon.jpg") center / cover;
-}
-
-.soldit-preview.widget::before {
-  transform: scaleX(-1);
-}
-
-.soldit-preview img {
-  display: block;
-  width: 86%;
-  height: auto;
-  filter: drop-shadow(0 12px 12px rgb(3 54 32 / 22%));
-}
-
-.soldit-preview.widget img {
-  width: 80%;
-}
-
-button.soldit-preview::after {
+.preview img { width: 84%; height: auto; filter: drop-shadow(0 15px 15px #0007) }
+.preview::after {
   content: "+";
   position: absolute;
-  right: 12px;
-  bottom: 12px;
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
+  right: 0;
+  bottom: 0;
   border-radius: 50%;
-  background: #fffffff0;
-  box-shadow: 0 1px 5px #00352026;
-  color: #093e29;
-  font: 500 24px/1 system-ui, sans-serif;
+  border: 1px solid var(--line);
+  background: #122a20;
+  color: var(--mint);
+  font: 24px/36px system-ui, sans-serif;
+  text-align: center;
+  width: 36px;
 }
+.preview:hover::after { background: var(--mint); color: #030c09 }
 
-button.soldit-preview:hover::after {
-  background: #083d29;
-  color: white;
+#setup { display: grid; grid-template-columns: 44% 1fr; gap: 7%; align-items: center }
+#setup h2 { margin: 14px 0 36px }
+details { border-top: 1px solid var(--line) }
+details:last-of-type { border-bottom: 1px solid var(--line) }
+summary {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  cursor: pointer;
+  list-style: none;
+  padding: 18px 0;
+  font-size: clamp(18px, 1.7vw, 24px);
+  font-weight: 650;
+  letter-spacing: -.025em;
 }
+summary::-webkit-details-marker { display: none }
+summary span, summary::after { color: var(--mint); font: 14px ui-monospace, monospace }
+summary::after { content: "+"; margin-left: auto; font-size: 21px }
+details[open] summary::after { content: "−" }
+details p { padding: 0 6% 22px 33px; color: #d3e2da; line-height: 1.65 }
+.events { margin-top: 24px; font-size: .93rem; color: var(--muted) }
 
-.site-light button.soldit-preview:focus-visible {
-  outline-offset: -5px;
-}
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4%; margin: 54px 0 36px }
+.plans article { border-top: 1px solid var(--line); padding-top: 28px }
+.price { font: 900 clamp(36px, 3.8vw, 52px)/1.2 var(--display); letter-spacing: -.03em; color: var(--mint); margin: 12px 0 }
+.price small { font: 500 1rem system-ui, sans-serif; color: var(--muted); letter-spacing: normal }
+#pricing .fine { max-width: 760px }
+#guides h2 { margin-bottom: 40px }
+#guides h3 { font-family: system-ui, sans-serif; font-weight: 650; letter-spacing: -.025em }
+#guides a::after { content: " ↗"; color: var(--mint); white-space: pre }
 
-.soldit-zoom {
-  width: min(94vw, 880px);
+dialog {
   max-width: none;
+  max-height: none;
   padding: 0;
   border: 0;
-  border-radius: 24px;
-  margin: auto;
+  overflow: visible;
+  background: transparent;
+  color: white;
 }
-
-.soldit-zoom::backdrop {
-  background: rgb(5 19 14 / 76%);
-}
-
-.soldit-zoom .soldit-preview {
-  cursor: auto;
-  min-height: 270px;
-}
-
-.soldit-zoom button {
-  position: absolute;
-  right: 10px;
-  top: 10px;
+dialog::backdrop { background: #010906ed }
+dialog img { display: block; width: min(94vw, 800px, 150dvh); height: auto }
+dialog:has(.controls:not([hidden])) img { width: min(86vw, 36dvh); border-radius: 22px; aspect-ratio: 762 / 1650 }
+dialog button {
   width: 44px;
   height: 44px;
-  border: 0;
+  background: #193529;
+  color: white;
+  font: 26px/1 system-ui;
+  border: none;
   border-radius: 50%;
-  background: white;
-  font-size: 25px;
-  color: #093e29;
   cursor: pointer;
 }
+dialog button:hover { color: var(--mint) }
+dialog form { position: fixed; top: 16px; right: 16px }
+.controls:not([hidden]) { display: flex; align-items: center; justify-content: space-between; margin-top: 16px }
 
 @media (max-width: 760px) {
-  .light-product .soldit-features {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.soldit-zoom .soldit-summary {
-  margin: 0;
-  padding: 20px 24px;
-  color: #093e29;
-  background: #fff;
-  text-align: center;
-  font-size: 17px;
-  line-height: 1.45;
-}
-
-@media (max-width: 930px) {
-  .soldit-zoom .soldit-preview img,
-  .soldit-zoom .soldit-preview.widget img {
-    width: 96%;
-  }
-
-  .soldit-zoom .soldit-preview {
-    padding: 64px 0 32px;
-    aspect-ratio: auto;
-  }
-
-  .soldit-preview {
-    min-height: 222px;
-  }
-
-  .soldit-preview.widget img {
-    width: 84%;
-  }
-
-  button.soldit-preview::after {
-    right: 8px;
-    bottom: 8px;
-  }
+  section:not(.hero) { padding: 48px 0 }
+  .section-title { flex-direction: column }
+  #features, #pricing { text-align: center }
+  .examples, #setup, .plans { grid-template-columns: 1fr; gap: 32px }
+  .examples article, #setup .art { width: min(100%, 400px); margin-inline: auto }
+  .preview { margin-bottom: 16px }
+  .preview img { width: 90% }
+  #setup .art { max-width: 260px }
+  #setup h2 { margin-bottom: 24px }
+  .plans { gap: 24px; margin: 32px 0 24px }
+  .plans article { padding-top: 24px }
+  .plans h3, .price { margin: 0 0 6px }
+  #guides h2 { margin-bottom: 28px }
 }

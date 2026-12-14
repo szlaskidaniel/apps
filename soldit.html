@@ -4,304 +4,124 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>SoldIt! - Real-Time Sales Notifications | iOS</title>
-    <meta
-      name="description"
-      content="Get real-time App Store sales alerts and Live Activities. Start free with one app and your first 10 sales each calendar month. No SDK or API keys required."
-    />
-    <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="light-theme.css" />
-    <link rel="stylesheet" href="app-header.css" />
-    <link rel="stylesheet" href="soldit/guides.css" />
+    <meta name="description" content="Get real-time App Store sales alerts and Live Activities. Start free with one app and your first 10 sales each calendar month. No SDK or API keys required." />
+    <meta name="theme-color" content="#030c09" />
+    <meta name="apple-itunes-app" content="app-id=6761266197" />
+    <link rel="canonical" href="https://danielszlaski.com/soldit.html" />
+    <link rel="icon" href="images/soldit/icon.jpg" />
+    <meta property="og:url" content="https://danielszlaski.com/soldit.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="SoldIt! — Real-time App Store sales alerts" />
+    <meta property="og:description" content="Get an alert on your iPhone when someone makes an in-app purchase or renews a subscription." />
+    <meta property="og:image" content="https://danielszlaski.com/images/soldit/bell.jpg" />
+    <meta property="og:image:alt" content="An emerald glass notification bell surrounded by gold confetti." />
+    <meta name="twitter:card" content="summary" />
     <link rel="stylesheet" href="soldit/hero.css" />
     <link rel="stylesheet" href="soldit/features.css" />
-    <meta name="theme-color" content="#ffffff" />
-</head>
-  <body class="site-light light-product">
-    <header class="site-header app-site-header">
-      <a class="brand app-brand" href="soldit.html" aria-current="page"><img class="brand-icon" src="images/soldit/AppIcon.png" alt="" width="40" height="40" /><span>SoldIt!</span></a>
+    <link rel="stylesheet" href="soldit/guides.css" />
+  </head>
+  <body>
+    <header class="wrap">
+      <a class="brand" href="soldit.html" aria-current="page"><img src="images/soldit/icon.jpg" alt="" width="44" height="44" />SoldIt!</a>
       <nav aria-label="Main">
-        <a href="index.html">Back to Home</a>
+        <a href="index.html">All apps</a>
         <a href="#pricing">Pricing</a>
         <a href="#guides">Guides</a>
         <a href="contact.html">Contact</a>
       </nav>
     </header>
 
-    <main class="subpage sift-page">
-      <section class="soldit-hero">
-        <h1>Your app made a sale. <span>Know it instantly.</span></h1>
-        <p>No SDK. No API keys. Start tracking for free.</p>
-        <a
-          class="app-store-badge"
-          href="https://apps.apple.com/us/app/soldit/id6761266197"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img
-            src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83"
-            alt="Download on the App Store"
-            width="156"
-            height="52"
-          />
-        </a>
-      </section>
-
-      <!-- Hero + Carousel row -->
-      <section class="sift-top">
-        <div class="sift-left">
-
-          <div class="sift-tagline">
-            <p class="tagline-highlight">Stop refreshing App Store Connect.</p>
-            <div class="setup-steps">
-              <div class="setup-step">
-                <span class="step-number">1</span>
-                <span>Sign in with Apple</span>
-              </div>
-              <div class="setup-step">
-                <span class="step-number">2</span>
-                <span>Add your app</span>
-              </div>
-              <div class="setup-step">
-                <span class="step-number">3</span>
-                <span>Paste a webhook URL in App Store Connect</span>
-              </div>
-            </div>
-            <p>
-              Get real-time alerts for sales, renewals, refunds, and billing events,
-              subject to your plan’s tracking limits.
-            </p>
-          </div>
+    <main class="wrap">
+      <section class="hero" aria-labelledby="headline">
+        <div class="intro">
+          <p class="label">App Store sales alerts</p>
+          <h1 id="headline">Your app<br /><span>made a sale.</span></h1>
+          <p class="lead">Get instant alerts on your iPhone for in-app purchases, subscription renewals, and refunds.</p>
+          <a class="download" href="https://apps.apple.com/us/app/soldit/id6761266197">Get SoldIt! on the App Store <span aria-hidden="true">↗</span></a>
+          <p class="fine">Start free · No SDK or API keys required</p>
         </div>
-
-        <div class="sift-carousel" aria-label="SoldIt! app screenshots">
-          <div class="sift-carousel-track">
-            <div class="sift-carousel-slide">
-              <img
-                src="images/soldit/glass-01-sale-alert.jpg"
-                alt="An instant SoldIt! alert for an in-app purchase"
-                fetchpriority="high"
-              />
-            </div>
-            <div class="sift-carousel-slide">
-              <img
-                src="images/soldit/glass-02-revenue.jpg"
-                alt="Today’s earnings and the last 30 days of revenue"
-                loading="lazy"
-              />
-            </div>
-            <div class="sift-carousel-slide">
-              <img
-                src="images/soldit/glass-03-apps.jpg"
-                alt="Sales across multiple apps in one dashboard"
-                loading="lazy"
-              />
-            </div>
-            <div class="sift-carousel-slide">
-              <img
-                src="images/soldit/glass-04-setup.jpg"
-                alt="Connecting SoldIt! to App Store Connect without an SDK or API keys"
-                loading="lazy"
-              />
-            </div>
-            <div class="sift-carousel-slide">
-              <img
-                src="images/soldit/glass-05-live.jpg"
-                alt="A renewal on the Lock Screen in a Live Activity"
-                loading="lazy"
-              />
-            </div>
-            <div class="sift-carousel-slide">
-              <img
-                src="images/soldit/glass-06-widget.jpg"
-                alt="Daily sales in a Home Screen widget"
-                loading="lazy"
-              />
-            </div>
-            <div class="sift-carousel-slide">
-              <img
-                src="images/soldit/glass-07-starter.jpg"
-                alt="Getting started with one app and tracking the first 10 sales each month"
-                loading="lazy"
-              />
-            </div>
+        <div class="scene" aria-hidden="true">
+          <img class="art" src="images/soldit/bell.jpg" width="1254" height="1254" alt="" fetchpriority="high" />
+          <div class="alert">
+            <img src="images/soldit/icon.jpg" width="48" height="48" alt="" />
+            <div><strong>In-App Purchase</strong><br />Your app · <b>4.99 USD</b></div>
+            <small>now</small>
           </div>
-          <button
-            class="sift-carousel-btn sift-carousel-prev"
-            aria-label="Previous screenshot"
-          >
-            &lsaquo;
-          </button>
-          <button
-            class="sift-carousel-btn sift-carousel-next"
-            aria-label="Next screenshot"
-          >
-            &rsaquo;
-          </button>
-          <div class="sift-carousel-dots"></div>
         </div>
       </section>
 
-      <!-- Features -->
-      <dialog class="soldit-zoom" aria-label="SoldIt! preview">
-        <div class="soldit-preview"></div>
-        <p class="soldit-summary"></p>
-        <form method="dialog">
-          <button type="submit" aria-label="Close preview" autofocus>&times;</button>
-        </form>
-      </dialog>
-      <section class="sift-features soldit-features">
-        <div class="sift-feature soldit-demo">
-          <button type="button" class="soldit-preview activity" aria-label="Enlarge Live Activity example" aria-haspopup="dialog">
-            <img src="images/soldit/live-activity.svg" alt="A 4.99 USD renewal brings today’s revenue to 24.96 USD." />
-          </button>
-          <div class="soldit-demo-copy">
-            <h2>Live Activities & Lock Screen</h2>
-            <p>
-              Keep your finger on the pulse without even unlocking your iPhone.
-              Track your daily revenue and sales count right on your Lock Screen
-              or in the Dynamic Island. Watch your progress grow in real-time
-              throughout the day.
-            </p>
-          </div>
+      <section id="features" aria-labelledby="features-heading">
+        <p class="label">Live Activities &amp; widgets</p>
+        <div class="section-title">
+          <h2 id="features-heading">Today’s sales at a glance.</h2>
+          <a class="text-link" id="screenshots" href="images/soldit/glass-01-sale-alert.jpg">View screenshots <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="sift-feature soldit-demo">
-          <button type="button" class="soldit-preview widget" aria-label="Enlarge widget example" aria-haspopup="dialog">
-            <img src="images/soldit/home-widget.svg" alt="The widget shows 24.96 USD today and 382.90 USD over the past 30 days. The chart shows daily sales." />
-          </button>
-          <div class="soldit-demo-copy">
-            <h2>Widgets</h2>
-            <p>
-              Glance at your sales without opening the app. SoldIt! supports Home
-              Screen and StandBy widgets so your daily revenue, sales count, and
-              recent transactions are always one look away.
-            </p>
-          </div>
-        </div>
-        <div class="sift-feature">
-          <div class="feature-icon">
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-            </svg>
-          </div>
-          <h2>The "Kaching!" Moment, Real-Time</h2>
-          <p>
-            App Store Connect reports are slow and clunky. SoldIt! uses official
-            App Store Server Notifications to give you the dopamine hit you
-            deserve - exactly when it happens.
-          </p>
-          <ul class="feature-list">
-            <li>Instant push notifications for tracked sales</li>
-            <li>Start with your first 10 sales each month or upgrade for unlimited sales</li>
-          </ul>
-        </div>
-        <div class="sift-feature">
-          <div class="feature-icon">
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-              <circle cx="12" cy="12" r="3" />
-            </svg>
-          </div>
-          <h2>Supported Transaction Events</h2>
-          <p>Supported transaction types include:</p>
-          <ul class="feature-list feature-list-compact">
-            <li>New subscriptions & renewals</li>
-            <li>Plan upgrades & downgrades</li>
-            <li>Refunds & revocations</li>
-            <li>One-time In-App Purchases</li>
-            <li>Billing grace periods & recoveries</li>
-          </ul>
-        </div>
-        <div class="sift-feature">
-          <div class="feature-icon">
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-            </svg>
-          </div>
-          <h2>Built for Privacy & Security</h2>
-          <ul class="feature-list">
-            <li>
-              No SDK required - keep your app binary clean and lightweight
-            </li>
-            <li>No credentials needed to get started</li>
-            <li>Sign in with Apple - no personal data stored</li>
-            <li>
-              All data flows through cryptographically unique, IP-restricted
-              endpoints
-            </li>
-          </ul>
-        </div>
-        <div class="sift-feature">
-          <div class="feature-icon">
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <circle cx="12" cy="12" r="10" />
-              <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" />
-              <path d="M12 18V6" />
-            </svg>
-          </div>
-          <h2 id="pricing">Simple Pricing</h2>
-          <div class="pricing-tiers">
-            <div class="pricing-tier">
-              <span class="tier-name">Starter</span>
-              <span class="tier-price">$0<span>/forever</span></span>
-              <span class="tier-detail">1 app - first 10 sales each calendar month</span>
-            </div>
-            <div class="pricing-tier">
-              <span class="tier-name">Solo</span>
-              <span class="tier-price">$1.99<span>/mo</span></span>
-              <span class="tier-detail"
-                >Up to 3 apps - unlimited sales</span
-              >
-            </div>
-            <div class="pricing-tier">
-              <span class="tier-name">Studio</span>
-              <span class="tier-price">$4.99<span>/mo</span></span>
-              <span class="tier-detail"
-                >Up to 10 apps - unlimited sales</span
-              >
-            </div>
-          </div>
-          <p class="pricing-note">Starter’s allowance resets at the start of each calendar month (UTC). Upgrade to resume tracking with the next event. Use the latest version of SoldIt! to access Starter.</p>
+        <div class="examples">
+          <article>
+            <a class="preview" href="images/soldit/live-activity.svg" aria-label="Enlarge Live Activity example">
+              <img src="images/soldit/live-activity.svg" width="420" height="122" alt="A 4.99 USD renewal brings today’s revenue to 24.96 USD." loading="lazy" />
+            </a>
+            <h3>On your Lock Screen</h3>
+            <p>Follow your daily revenue or sales count in a Live Activity. See the latest purchase on your Lock Screen or in the Dynamic Island.</p>
+          </article>
+          <article>
+            <a class="preview" href="images/soldit/home-widget.svg" aria-label="Enlarge Home Screen widget">
+              <img src="images/soldit/home-widget.svg" width="420" height="192" alt="The widget shows 24.96 USD today and 382.90 USD over the past 30 days." loading="lazy" />
+            </a>
+            <h3>On your Home Screen</h3>
+            <p>Compare today’s earnings with the last 30 days. Add a widget to your Home Screen or StandBy to check sales without opening SoldIt!</p>
+          </article>
         </div>
       </section>
 
-      <section id="guides" class="soldit-guides" aria-labelledby="guides-heading">
+      <section id="setup" aria-labelledby="setup-heading">
+        <img class="art" src="images/soldit/connection.jpg" width="900" height="900" alt="" loading="lazy" />
+        <div>
+          <p class="label">Setup</p>
+          <h2 id="setup-heading">Connect your app.</h2>
+          <details name="setup" open>
+            <summary><span>01</span> Sign in with Apple</summary>
+            <p>Add your app in SoldIt! using its bundle ID. SoldIt! uses an anonymous Apple identifier and doesn’t store your name or email address.</p>
+          </details>
+          <details name="setup">
+            <summary><span>02</span> Copy your webhook URL</summary>
+            <p>Each app gets a unique URL. In App Store Connect, use it for App Store Server Notifications V2. Already using that field? <a href="soldit/configure-app-store-server-notifications-v2.html">Check the setup guide</a> before changing it.</p>
+          </details>
+          <details name="setup">
+            <summary><span>03</span> Choose your alerts</summary>
+            <p>In SoldIt! settings, choose push notifications or a Live Activity. Allow notifications on your iPhone to see alerts as sales come in.</p>
+          </details>
+          <p class="events">Track one-time purchases, new subscriptions, renewals, upgrades, downgrades, refunds, revocations, billing grace periods, and recoveries within your plan’s limits.</p>
+        </div>
+      </section>
+
+      <section id="pricing" aria-labelledby="pricing-heading">
+        <p class="label">Pricing</p>
+        <div class="section-title">
+          <h2 id="pricing-heading">Start with one app.</h2>
+          <a class="download" href="https://apps.apple.com/us/app/soldit/id6761266197">Get SoldIt! <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="plans">
+          <article>
+            <h3>Starter</h3>
+            <p class="price">$0 <small>forever</small></p>
+            <p>1 app · First 10 sales each month</p>
+          </article>
+          <article>
+            <h3>Solo</h3>
+            <p class="price">$1.99 <small>/ month</small></p>
+            <p>Up to 3 apps · Unlimited sales</p>
+          </article>
+          <article>
+            <h3>Studio</h3>
+            <p class="price">$4.99 <small>/ month</small></p>
+            <p>Up to 10 apps · Unlimited sales</p>
+          </article>
+        </div>
+        <p class="fine">Starter requires the latest version of SoldIt! Your allowance resets at the start of each calendar month (UTC). If you reach the limit, upgrading resumes tracking with the next event.</p>
+      </section>
+
+      <section id="guides" aria-labelledby="guides-heading">
         <h2 id="guides-heading">App Store sales guides</h2>
         <ul class="guide-list">
           <li>
@@ -322,108 +142,78 @@
           </li>
         </ul>
       </section>
-
-      <!-- CTA -->
-      <section class="sift-cta">
-        <h2>Start Celebrating Your Sales &mdash; for Free.</h2>
-        <p>
-          Track your first 10 sales each month with Starter. Upgrade when your app
-          grows.
-        </p>
-        <div class="actions actions-center">
-          <a
-            class="app-store-badge"
-            href="https://apps.apple.com/us/app/soldit/id6761266197"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img
-              src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83"
-              alt="Download on the App Store"
-            />
-          </a>
-        </div>
-      </section>
-
-      <!-- Privacy link -->
-      <footer class="sift-footer">
-        <a href="soldit-privacy.html">Privacy Policy</a>
-      </footer>
     </main>
+    <footer class="wrap">
+      <a href="index.html">Daniel Szlaski</a>
+      <a href="soldit-privacy.html">Privacy policy</a>
+      <a href="contact.html">Contact</a>
+    </footer>
 
+    <dialog aria-label="SoldIt! preview">
+      <img alt="" />
+      <div class="controls">
+        <button type="button" aria-label="Previous screenshot">‹</button>
+        <span aria-live="polite"></span>
+        <button type="button" aria-label="Next screenshot">›</button>
+      </div>
+      <form method="dialog"><button aria-label="Close preview" autofocus>×</button></form>
+    </dialog>
     <script>
-      (function () {
-        const zoom = document.querySelector(".soldit-zoom");
-        const preview = zoom.querySelector(".soldit-preview");
-        document.querySelectorAll("button.soldit-preview").forEach((button) => {
-          button.addEventListener("click", () => {
-            preview.classList.toggle("widget", button.classList.contains("widget"));
-            const image = button.querySelector("img");
-            preview.replaceChildren(image.cloneNode());
-            zoom.querySelector(".soldit-summary").textContent = image.alt;
-            zoom.showModal();
-          });
-        });
-        zoom.addEventListener("click", (event) => {
-          if (event.target === zoom) zoom.close();
-        });
-
-        const track = document.querySelector(".sift-carousel-track");
-        const slides = Array.from(track.children);
-        const prevBtn = document.querySelector(".sift-carousel-prev");
-        const nextBtn = document.querySelector(".sift-carousel-next");
-        const dotsContainer = document.querySelector(".sift-carousel-dots");
+      const viewer = document.querySelector("dialog");
+      if (viewer.showModal) {
+        const image = viewer.querySelector("img");
+        const controls = viewer.querySelector(".controls");
+        const slides = [
+          ["glass-01-sale-alert.jpg", "An instant SoldIt! alert for an in-app purchase"],
+          ["glass-02-revenue.jpg", "Today’s earnings and the last 30 days of revenue"],
+          ["glass-03-apps.jpg", "Sales across multiple apps in one dashboard"],
+          ["glass-04-setup.jpg", "Connecting SoldIt! to App Store Connect without an SDK or API keys"],
+          ["glass-05-live.jpg", "A renewal on the Lock Screen in a Live Activity"],
+          ["glass-06-widget.jpg", "Daily sales in a Home Screen widget"],
+          ["glass-07-starter.jpg", "Starting with one app and the first 10 sales each month"],
+        ];
         let current = 0;
-
-        slides.forEach(function (_, i) {
-          const dot = document.createElement("button");
-          dot.className = "sift-carousel-dot" + (i === 0 ? " active" : "");
-          dot.setAttribute("aria-label", "Go to screenshot " + (i + 1));
-          dot.addEventListener("click", function () {
-            goTo(i);
-          });
-          dotsContainer.appendChild(dot);
-        });
-
-        var dots = Array.from(dotsContainer.children);
-
-        function goTo(index) {
+        function show(index) {
           current = (index + slides.length) % slides.length;
-          track.style.transform = "translateX(-" + current * 100 + "%)";
-          dots.forEach(function (d, i) {
-            d.classList.toggle("active", i === current);
-          });
+          image.src = "images/soldit/" + slides[current][0];
+          image.alt = slides[current][1];
+          controls.querySelector("span").textContent = (current + 1) + " / " + slides.length;
         }
 
-        prevBtn.addEventListener("click", function () {
-          goTo(current - 1);
+        for (const link of document.querySelectorAll(".preview, #screenshots")) {
+          link.setAttribute("aria-haspopup", "dialog");
+          link.addEventListener("click", event => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            controls.hidden = link.id !== "screenshots";
+            if (controls.hidden) {
+              image.src = link.href;
+              image.alt = link.querySelector("img").alt;
+            } else {
+              show(0);
+            }
+            viewer.showModal();
+          });
+        }
+        viewer.addEventListener("click", event => {
+          if (event.target === viewer) viewer.close();
         });
-        nextBtn.addEventListener("click", function () {
-          goTo(current + 1);
+        controls.firstElementChild.addEventListener("click", () => show(current - 1));
+        controls.lastElementChild.addEventListener("click", () => show(current + 1));
+        viewer.addEventListener("keydown", event => {
+          if (controls.hidden) return;
+          if (event.key === "ArrowLeft") show(current - 1);
+          if (event.key === "ArrowRight") show(current + 1);
         });
-
-        /* Touch swipe support */
-        var startX = 0;
-        var dx = 0;
-        track.addEventListener(
-          "touchstart",
-          function (e) {
-            startX = e.touches[0].clientX;
-          },
-          { passive: true },
-        );
-        track.addEventListener(
-          "touchmove",
-          function (e) {
-            dx = e.touches[0].clientX - startX;
-          },
-          { passive: true },
-        );
-        track.addEventListener("touchend", function () {
-          if (Math.abs(dx) > 40) goTo(current + (dx < 0 ? 1 : -1));
-          dx = 0;
+        let startX;
+        image.addEventListener("touchstart", event => {
+          startX = event.touches[0].clientX;
+        }, { passive: true });
+        image.addEventListener("touchend", event => {
+          const dx = event.changedTouches[0].clientX - startX;
+          if (!controls.hidden && Math.abs(dx) > 40) show(current + (dx < 0 ? 1 : -1));
         });
-      })();
+      }
     </script>
   </body>
 </html>
