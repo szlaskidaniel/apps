@@ -25,7 +25,20 @@
         <p class="kicker">Black21 · Blackjack Coach for iPhone</p>
         <h1>Hit or stand?<br><span>Know why.</span></h1>
         <p>You have 12. The dealer shows a 3. Hit. Change that 3 to a 4 and you should stand. Black21 shows you where the decision changes, right at the table.</p>
-        <a class="button" href="#practice">Explore the tables</a>
+        <button type="button" class="button" id="watch">▶ &nbsp; Watch 28 seconds of play</button>
+        <dialog id="film" aria-label="Black21 gameplay">
+          <form method="dialog"><button autofocus>Close ×</button></form>
+          <video controls playsinline preload="none" poster="images/black21/classic.jpg" src="images/black21/gameplay.mp4" aria-label="Choose London, check the chart for 12 against 3, then split eights and double"></video>
+        </dialog>
+        <script>
+          const movie = document.querySelector('#film');
+          const video = movie.querySelector('video');
+          document.querySelector('#watch').addEventListener('click', () => {
+            movie.showModal();
+            video.play().catch(() => video.controls = true);
+          });
+          movie.addEventListener('close', () => video.pause());
+        </script>
         <small>Coming to iPhone · iOS 17 or later · Optional in-app purchases</small>
         <small>18+ · Simulated gambling · No cash or prizes</small>
       </div>

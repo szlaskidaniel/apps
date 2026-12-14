@@ -22,3 +22,9 @@ body.black21 { --accent:#00644d; --accent-strong:#004b39; }
  .black21 .story .screen {order:2;width:78%}
  .black21 .site-header nav {gap:12px}
 }
+.black21 #watch {cursor:pointer;font:inherit;font-weight:600}
+.black21 #film {border:0;border-radius:22px;padding:0;background:#03221d;margin:auto;max-height:94dvh}
+.black21 #film::backdrop {background:#00120ddd;backdrop-filter:blur(8px)}
+.black21 #film video {display:block;height:min(81dvh,177vw);max-width:90vw}
+.black21 #film form {text-align:right}
+.black21 #film button {font:inherit;border:0;background:none;color:white;padding:12px 20px;cursor:pointer}
