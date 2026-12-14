@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="192" viewBox="0 0 420 192">
+  <title>SoldIt! medium Home Screen widget</title>
+  <defs>
+    <linearGradient id="glass" x2="0.85" y2="1">
+      <stop stop-color="#253b32"/>
+      <stop offset="1" stop-color="#0d1311"/>
+    </linearGradient>
+    <linearGradient id="area" x2="0" y2="1">
+      <stop stop-color="#39e576" stop-opacity=".33"/>
+      <stop offset="1" stop-color="#39e576" stop-opacity="0"/>
+    </linearGradient>
+    <path id="sales" d="M191 151 Q197 132 202 140 T213 133 S221 100 228 115 S236 130 241 115 S248 104 253 110 S261 99 266 79 S274 58 280 80 S287 110 294 100 S303 73 309 84 S317 98 323 83 S330 55 336 71 S343 83 349 64 S355 32 362 45 S371 77 376 64 S386 52 395 33"/>
+  </defs>
+  <rect x=".75" y=".75" width="418.5" height="190.5" rx="36" fill="url(#glass)" stroke="#fff" stroke-opacity=".4" stroke-width="1.5"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" fill="#c6d1ca" font-size="16">
+    <path fill="#42e67c" d="M27 33a7 7 0 0 1 8-7 6 6 0 0 0 6 7c0 7 4 7 3 9H24c-1-2 3-2 3-9m4 11h6a3 3 0 0 1-6 0"/>
+    <circle cx="41" cy="27" r="4" fill="#42e67c"/>
+    <text x="52" y="41" font-weight="700" font-size="18">SoldIt</text>
+    <text x="25" y="73">Today</text>
+    <text x="24" y="103" font-size="26" letter-spacing="-.8" font-weight="700" fill="#42e67c">24.96 USD</text>
+    <path d="M171 102V89m-5 5 5-5 5 5" fill="none" stroke="#42e67c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="25" y="139">30 Days</text>
+    <text x="25" y="166" fill="white" font-size="22" font-weight="700" letter-spacing="-.45">382.90 USD</text>
+  </g>
+  <path d="M191 151 Q197 132 202 140 T213 133 S221 100 228 115 S236 130 241 115 S248 104 253 110 S261 99 266 79 S274 58 280 80 S287 110 294 100 S303 73 309 84 S317 98 323 83 S330 55 336 71 S343 83 349 64 S355 32 362 45 S371 77 376 64 S386 52 395 33 V167 H191Z" fill="url(#area)"/>
+  <use href="#sales" fill="none" stroke="#42e67c" stroke-linecap="round" stroke-width="3.3"/>
+</svg>

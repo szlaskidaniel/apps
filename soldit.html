@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="app-header.css" />
     <link rel="stylesheet" href="soldit/guides.css" />
     <link rel="stylesheet" href="soldit/hero.css" />
+    <link rel="stylesheet" href="soldit/features.css" />
     <meta name="theme-color" content="#ffffff" />
 </head>
   <body class="site-light light-product">
@@ -141,7 +142,41 @@
       </section>
 
       <!-- Features -->
-      <section class="sift-features">
+      <dialog class="soldit-zoom" aria-label="SoldIt! preview">
+        <div class="soldit-preview"></div>
+        <p class="soldit-summary"></p>
+        <form method="dialog">
+          <button type="submit" aria-label="Close preview" autofocus>&times;</button>
+        </form>
+      </dialog>
+      <section class="sift-features soldit-features">
+        <div class="sift-feature soldit-demo">
+          <button type="button" class="soldit-preview activity" aria-label="Enlarge Live Activity example" aria-haspopup="dialog">
+            <img src="images/soldit/live-activity.svg" alt="A 4.99 USD renewal brings today’s revenue to 24.96 USD." />
+          </button>
+          <div class="soldit-demo-copy">
+            <h2>Live Activities & Lock Screen</h2>
+            <p>
+              Keep your finger on the pulse without even unlocking your iPhone.
+              Track your daily revenue and sales count right on your Lock Screen
+              or in the Dynamic Island. Watch your progress grow in real-time
+              throughout the day.
+            </p>
+          </div>
+        </div>
+        <div class="sift-feature soldit-demo">
+          <button type="button" class="soldit-preview widget" aria-label="Enlarge widget example" aria-haspopup="dialog">
+            <img src="images/soldit/home-widget.svg" alt="The widget shows 24.96 USD today and 382.90 USD over the past 30 days. The chart shows daily sales." />
+          </button>
+          <div class="soldit-demo-copy">
+            <h2>Widgets</h2>
+            <p>
+              Glance at your sales without opening the app. SoldIt! supports Home
+              Screen and StandBy widgets so your daily revenue, sales count, and
+              recent transactions are always one look away.
+            </p>
+          </div>
+        </div>
         <div class="sift-feature">
           <div class="feature-icon">
             <svg
@@ -168,71 +203,6 @@
             <li>Instant push notifications for tracked sales</li>
             <li>Start with your first 10 sales each month or upgrade for unlimited sales</li>
           </ul>
-        </div>
-        <div class="sift-feature">
-          <div class="feature-icon">
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <rect x="5" y="2" width="14" height="20" rx="2" />
-              <path d="M12 18h.01" />
-            </svg>
-          </div>
-          <h2>Live Activities & Lock Screen</h2>
-          <p>
-            Keep your finger on the pulse without even unlocking your iPhone.
-            Track your daily revenue and sales count right on your Lock Screen
-            or in the Dynamic Island. Watch your progress grow in real-time
-            throughout the day.
-          </p>
-          <img
-            class="feature-image"
-            src="images/soldit/LiveActivities.png"
-            alt="SoldIt! Live Activities on Lock Screen"
-          />
-        </div>
-        <div class="sift-feature">
-          <div class="feature-icon">
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <rect x="3" y="3" width="7" height="7" rx="1" />
-              <rect x="14" y="3" width="7" height="7" rx="1" />
-              <rect x="3" y="14" width="7" height="7" rx="1" />
-              <rect x="14" y="14" width="7" height="7" rx="1" />
-            </svg>
-          </div>
-          <h2>Widgets</h2>
-          <p>
-            Glance at your sales without opening the app. SoldIt! supports Home
-            Screen and StandBy widgets so your daily revenue, sales count, and
-            recent transactions are always one look away.
-          </p>
-          <img
-            class="feature-image"
-            style="
-              max-width: 50%;
-              margin: 0 auto;
-              display: block;
-              margin-top: 1rem;
-            "
-            src="images/soldit/single_widget.png"
-            alt="SoldIt! Home Screen widget"
-          />
         </div>
         <div class="sift-feature">
           <div class="feature-icon">
@@ -383,6 +353,21 @@
 
     <script>
       (function () {
+        const zoom = document.querySelector(".soldit-zoom");
+        const preview = zoom.querySelector(".soldit-preview");
+        document.querySelectorAll("button.soldit-preview").forEach((button) => {
+          button.addEventListener("click", () => {
+            preview.classList.toggle("widget", button.classList.contains("widget"));
+            const image = button.querySelector("img");
+            preview.replaceChildren(image.cloneNode());
+            zoom.querySelector(".soldit-summary").textContent = image.alt;
+            zoom.showModal();
+          });
+        });
+        zoom.addEventListener("click", (event) => {
+          if (event.target === zoom) zoom.close();
+        });
+
         const track = document.querySelector(".sift-carousel-track");
         const slides = Array.from(track.children);
         const prevBtn = document.querySelector(".sift-carousel-prev");

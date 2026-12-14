@@ -1,0 +1,143 @@
+/* SoldIt feature previews */
+.light-product .soldit-demo {
+  overflow: hidden;
+  padding: 0;
+}
+
+.soldit-demo-copy {
+  padding: clamp(22px, 3vw, 32px);
+}
+
+.soldit-preview {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1.86;
+  border: 0;
+  padding: 0;
+  background: #c9ffde;
+  isolation: isolate;
+  cursor: zoom-in;
+}
+
+.soldit-preview::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("../images/soldit/glass-ribbon.jpg") center / cover;
+}
+
+.soldit-preview.widget::before {
+  transform: scaleX(-1);
+}
+
+.soldit-preview img {
+  display: block;
+  width: 86%;
+  height: auto;
+  filter: drop-shadow(0 12px 12px rgb(3 54 32 / 22%));
+}
+
+.soldit-preview.widget img {
+  width: 80%;
+}
+
+button.soldit-preview::after {
+  content: "+";
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #fffffff0;
+  box-shadow: 0 1px 5px #00352026;
+  color: #093e29;
+  font: 500 24px/1 system-ui, sans-serif;
+}
+
+button.soldit-preview:hover::after {
+  background: #083d29;
+  color: white;
+}
+
+.site-light button.soldit-preview:focus-visible {
+  outline-offset: -5px;
+}
+
+.soldit-zoom {
+  width: min(94vw, 880px);
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  margin: auto;
+}
+
+.soldit-zoom::backdrop {
+  background: rgb(5 19 14 / 76%);
+}
+
+.soldit-zoom .soldit-preview {
+  cursor: auto;
+  min-height: 270px;
+}
+
+.soldit-zoom button {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: white;
+  font-size: 25px;
+  color: #093e29;
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .light-product .soldit-features {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.soldit-zoom .soldit-summary {
+  margin: 0;
+  padding: 20px 24px;
+  color: #093e29;
+  background: #fff;
+  text-align: center;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+@media (max-width: 930px) {
+  .soldit-zoom .soldit-preview img,
+  .soldit-zoom .soldit-preview.widget img {
+    width: 96%;
+  }
+
+  .soldit-zoom .soldit-preview {
+    padding: 64px 0 32px;
+    aspect-ratio: auto;
+  }
+
+  .soldit-preview {
+    min-height: 222px;
+  }
+
+  .soldit-preview.widget img {
+    width: 84%;
+  }
+
+  button.soldit-preview::after {
+    right: 8px;
+    bottom: 8px;
+  }
+}
