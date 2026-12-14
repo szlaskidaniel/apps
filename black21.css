@@ -1,0 +1,24 @@
+body.black21 { --accent:#00644d; --accent-strong:#004b39; }
+.black21 .showcase {display:grid;grid-template-columns:1.15fr 1fr;gap:6%;align-items:center;padding:64px 0}
+.black21 .showcase h1 {margin:16px 0 24px}
+.black21 .showcase span,.black21 .story span {color:var(--accent)}
+.black21 .showcase p,.black21 .story p {font-size:clamp(17px,1.6vw,21px);line-height:1.5;color:#515154;max-width:48ch}
+.black21 p.kicker {font-size:16px;font-weight:650;color:var(--accent)}
+.black21 .showcase .button {display:inline-block;margin:24px 0 12px}
+.black21 small {display:block;color:#57575e;line-height:1.6}
+.black21 .felt {border-radius:36px;background:radial-gradient(ellipse at 70% 40%,#106b55,#002b22);padding:38px 0;display:grid;justify-items:center;overflow:hidden}
+.black21 .screen {width:64%;max-width:276px;border-radius:13% / 6%;outline:5px solid #161715;box-shadow:0 20px 46px #0005;height:auto}
+.black21 .story {padding:56px 6%;border-radius:30px;background:#f5f5f7;display:grid;grid-template-columns:1fr 1.2fr;gap:6%;align-items:center;margin-bottom:32px}
+.black21 .story h2 {font-size:clamp(32px,4vw,54px);margin:0 0 18px}
+.black21 .story p+p {margin-top:20px}
+.black21 .story .screen {justify-self:center}
+.black21 #support {max-width:800px;margin:68px auto}
+.black21 #support h2 {margin-top:32px;font-size:30px}
+.black21 #support p {color:#515154;margin-top:12px;overflow-wrap:anywhere}
+.black21 .site-footer {display:flex;justify-content:space-between}
+@media(max-width:740px){
+ .black21 .showcase,.black21 .story {grid-template-columns:1fr;gap:36px;padding:38px 0}
+ .black21 .story {padding:32px 22px}
+ .black21 .story .screen {order:2;width:78%}
+ .black21 .site-header nav {gap:12px}
+}
