@@ -1,0 +1,5 @@
+body.black21 { --accent: #00644d; --accent-strong: #004b39; }
+.black21 .site-footer { display: flex; justify-content: space-between; }
+@media (max-width: 740px) {
+  .black21 .site-header nav { gap: 12px; }
+}
