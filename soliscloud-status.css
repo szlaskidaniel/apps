@@ -1,0 +1,17 @@
+#soliscloud-status {
+  background: #ffda75;
+  color: #382300;
+  border-block: 1px solid #d99a19;
+  padding: 16px 20px;
+  font: 500 1rem/1.5 system-ui, sans-serif;
+  text-align: center;
+}
+#soliscloud-status strong { font-weight: 750; }
+#soliscloud-status div { max-width: 76ch; margin: 6px auto 0; }
+#soliscloud-status a {
+  display: inline-block;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
