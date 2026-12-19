@@ -43,6 +43,7 @@
       </figure>
       <aside class="glance-update" aria-label="Latest features">
         <p><strong>Solar Hub, Siri &amp; Shortcuts, and local Modbus TCP.</strong> Compare solar performance on leaderboards normalized for system size, ask Siri about your generation, or connect directly to your inverter at home.</p>
+        <p class="local-guide-link">SolisCloud offline? <a href="#temporary-local-mode">How to use Temporary Local Mode</a></p>
       </aside>
       <!-- Hero + Carousel row -->
       <section class="sift-top" aria-labelledby="setup-title">
@@ -155,6 +156,35 @@
             </li>
           </ul>
         </div>
+        <article class="sift-feature local-guide" id="temporary-local-mode" aria-labelledby="local-guide-title" tabindex="-1">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 8a15 15 0 0 1 20 0M5 12a10.5 10.5 0 0 1 14 0M8.5 16a5.5 5.5 0 0 1 7 0" />
+              <circle cx="12" cy="20" r="1" fill="currentColor" stroke="none" />
+            </svg>
+          </div>
+          <span class="badge badge-new">Guide · v1.9</span>
+          <h2 id="local-guide-title">Temporary Local Mode</h2>
+          <p>If SolisCloud goes offline, you can read your inverter at home
+            without resetting your account. Your settings and saved station history stay in place.</p>
+          <ol>
+            <li>Connect to your home Wi-Fi. Glance must be able to reach your
+              compatible <strong>Solis</strong> inverter over <strong>Modbus TCP</strong> on the same network.</li>
+            <li>In Glance, open <strong>Settings → Temporary local mode</strong>.
+              Follow the setup prompts and allow local network access if asked.</li>
+            <li>When the dashboard says SolisCloud is available again,
+              <strong>tap once to switch back</strong>.</li>
+          </ol>
+          <details>
+            <summary>Check your connection</summary>
+            <p>Check the local IP address and Modbus TCP port (usually 502).
+              On iPhone or iPad, check Settings → Privacy &amp; Security → Local Network.</p>
+            <p>Using an S2-WL-ST logger? <a href="https://solis-service.solisinverters.com/en/support/solutions/articles/44002530087-solis-s2-wl-st-modbus-tcp-communication">Solis warns</a>
+              that enabling TCP/IP on this logger disconnects it from SolisCloud.
+              Check that the logger is reporting again before switching back.</p>
+          </details>
+        </article>
         <div class="sift-feature">
           <div class="feature-icon">
             <svg
