@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 416 103" shape-rendering="crispEdges">
+  <title>PIXEO</title>
+  <defs>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#fffad2"/><stop offset=".08" stop-color="#fffad2"/>
+      <stop offset=".08" stop-color="#ffe17b"/><stop offset=".47" stop-color="#ffc84b"/>
+      <stop offset=".47" stop-color="#ffab23"/><stop offset=".91" stop-color="#ffcc37"/>
+      <stop offset=".91" stop-color="#e8861e"/>
+    </linearGradient>
+    <path id="letters" fill-rule="evenodd" d="M0 0H60V10H70V40H60V50H20V70H0ZM20 10V40H50V10Z
+      M80 0H140V10H120V60H140V70H80V60H100V10H80Z
+      M150 0H170V20H180V30H190V20H200V0H220V20H210V30H200V40H210V50H220V70H200V50H190V40H180V50H170V70H150V50H160V40H170V30H160V20H150Z
+      M230 0H300V10H250V30H290V40H250V60H300V70H230Z
+      M320 0H370V10H380V60H370V70H320V60H310V10H320ZM330 10V60H360V10Z"/>
+  </defs>
+  <g transform="translate(24 7) skewX(-10)">
+    <use href="#letters" y="16" stroke="#1b1115" stroke-width="12"/>
+    <use href="#letters" y="8" stroke="#341616" stroke-width="12"/>
+    <use href="#letters" stroke="#341616" stroke-width="12"/>
+    <use href="#letters" y="10" fill="#83381e"/>
+    <use href="#letters" y="5" fill="#bb5516"/>
+    <use href="#letters" fill="url(#gold)"/>
+  </g>
+</svg>

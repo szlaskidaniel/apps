@@ -3,281 +3,122 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Pixeo - Retro Pixel Art Guessing Game | iOS</title>
-    <meta
-      name="description"
-      content="PIXEO is a retro-styled pixel art guessing game for iPhone and iPad. Watch images sharpen from blurry blobs to crisp NES-style pixel art - guess fast, score big. Available on the App Store."
-    />
-    <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="light-theme.css" />
-    <link rel="stylesheet" href="app-header.css" />
-      <meta name="theme-color" content="#ffffff" />
-</head>
-  <body class="site-light light-product">
-    <header class="site-header app-site-header">
-      <a class="brand app-brand" href="pixeo.html" aria-current="page"><img class="brand-icon" src="images/pixeo/AppIcon.png" alt="" width="40" height="40" /><span>Pixeo</span></a>
+    <title>PIXEO — Pixel Art Guessing Game for iPhone and iPad</title>
+    <meta name="description" content="Guess the picture as it comes into focus. Try a round of PIXEO, preview the new pixel art in version 2.0 and get the game for iPhone and iPad." />
+    <meta name="theme-color" content="#041b1c" />
+    <meta name="apple-itunes-app" content="app-id=6760709081" />
+    <link rel="canonical" href="https://danielszlaski.com/pixeo.html" />
+    <meta property="og:title" content="PIXEO — What’s hiding in the pixels?" />
+    <meta property="og:description" content="Four choices, three hearts and a picture that gets clearer every second. Try a round in your browser." />
+    <meta property="og:image" content="https://danielszlaski.com/images/pixeo/fox.webp" />
+    <meta property="og:image:alt" content="A pixel art fox watches a butterfly in a sunlit forest." />
+    <meta property="og:url" content="https://danielszlaski.com/pixeo.html" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="images/pixeo/icon.webp" />
+    <link rel="stylesheet" href="pixeo.css" />
+    <script defer src="pixeo.js"></script>
+  </head>
+  <body>
+    <header class="wrap">
+      <a class="brand" href="pixeo.html" aria-current="page"><img src="images/pixeo/icon.webp" width="44" height="44" alt="" />PIXEO</a>
       <nav aria-label="Main">
-        <a href="index.html">Back to Home</a>
+        <a href="index.html#projects">All apps</a>
+        <a href="#play">How to play</a>
         <a href="contact.html">Contact</a>
       </nav>
     </header>
 
-    <main class="subpage sift-page">
-      <section class="sift-hero product-intro">
-            <div class="sift-hero-copy">
-              <p class="eyebrow">iOS Game</p>
-              <div class="hero-title-row">
-                <h1>Pixeo</h1>
-
-              </div>
-              <p class="lead">
-                Pixels in. Guesses out. Nostalgia all around. A retro pixel art
-                guessing game where blurry blobs sharpen into crisp NES-style
-                reveals - guess fast, score big.
-              </p>
-              <a
-                  class="app-store-badge"
-                  href="https://apps.apple.com/us/app/pixeo/id6760709081"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <img
-                    src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83"
-                    alt="Download on the App Store"
-                  />
-                </a>
+    <main>
+      <section class="hero" aria-labelledby="title">
+        <img class="fox" src="images/pixeo/fox.webp" width="1086" height="1448" fetchpriority="high" alt="A fox on a mossy branch gazes up at a golden butterfly." />
+        <div class="wrap">
+          <div class="intro">
+            <h1 id="title"><img src="images/pixeo/title.svg" width="416" height="103" alt="PIXEO" />What’s hiding<br />in the pixels?</h1>
+            <p>Pick one of four answers as the picture comes into focus. The sooner you guess, the more you score.</p>
+            <div class="actions">
+              <a class="gold" href="https://apps.apple.com/app/id6760709081">View on App Store <span aria-hidden="true">↗</span></a>
+              <button id="try" type="button" aria-haspopup="dialog" hidden>
+                <svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill="currentColor" d="M0 0h4v2h3v2h3v2h4v4h-4v2H7v2H4v2H0Z"/></svg>Try a round
+              </button>
             </div>
-          </section>
-
-      <!-- Hero + Carousel row -->
-      <section class="sift-top">
-        <div class="sift-left">
-
-          <div class="sift-tagline">
-            <p>
-              Can you name it before the pixels do? Each round, a fuzzy
-              pixelated image slowly sharpens - from a mysterious mosaic of
-              chunky squares to a crisp, NES-style pixel art reveal. Guess
-              early, score big. Wait too long and your points melt away.
-            </p>
+            <small>Free for iPhone and iPad · In-app purchases</small>
           </div>
-        </div>
-
-        <div class="sift-carousel" aria-label="PIXEO gameplay screenshots">
-          <div class="sift-carousel-track">
-            <div class="sift-carousel-slide">
-              <img
-                src="images/pixeo/img_main0.jpg"
-                alt="PIXEO gameplay screenshot"
-              />
-            </div>
-            <div class="sift-carousel-slide">
-              <img
-                src="images/pixeo/img_main1.jpg"
-                alt="PIXEO gameplay screenshot"
-              />
-            </div>
-            <div class="sift-carousel-slide">
-              <img
-                src="images/pixeo/img1.png"
-                alt="PIXEO gameplay - Round 1 with pixelated blurry image and four answer choices"
-              />
-            </div>
-            <div class="sift-carousel-slide">
-              <img
-                src="images/pixeo/img2.png"
-                alt="PIXEO gameplay - correct rhino guess with +62 points in pixel art safari scene"
-              />
-            </div>
-            <div class="sift-carousel-slide">
-              <img
-                src="images/pixeo/img3.png"
-                alt="PIXEO main menu - Pick a Pack screen with Animals pack and leaderboards"
-              />
-            </div>
-            <div class="sift-carousel-slide">
-              <img
-                src="images/pixeo/img4.PNG"
-                alt="PIXEO gameplay - correct panther guess with +187 points in jungle scene"
-              />
-            </div>
-            <div class="sift-carousel-slide">
-              <img
-                src="images/pixeo/img5.PNG"
-                alt="PIXEO gameplay - Round 4 with pixel art clownfish in underwater coral scene"
-              />
-            </div>
-          </div>
-          <button
-            class="sift-carousel-btn sift-carousel-prev"
-            aria-label="Previous screenshot"
-          >
-            &lsaquo;
-          </button>
-          <button
-            class="sift-carousel-btn sift-carousel-next"
-            aria-label="Next screenshot"
-          >
-            &rsaquo;
-          </button>
-          <div class="sift-carousel-dots"></div>
         </div>
       </section>
 
-      <!-- Features -->
-      <section class="sift-features">
-        <div class="sift-feature">
-          <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><circle cx="12" cy="17" r=".5"/></svg>
-          </div>
-          <h2>Easy to Play, Hard to Master</h2>
-          <p>
-            Every round starts with a blurry, low-resolution image. Pick the
-            right answer from four choices and rack up points - but the longer
-            you wait, the lower your score drops. Three wrong guesses and it's
-            game over.
-          </p>
+      <section class="guide wrap" id="play" aria-labelledby="how">
+        <div class="screen">
+          <img src="images/pixeo/clue.webp" alt="A blurry orange animal and four possible answers in PIXEO." width="630" height="1369" loading="lazy" />
         </div>
-        <div class="sift-feature">
-          <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          </div>
-          <h2>HYPER-FOCUS Mode</h2>
-          <p>
-            Nail three correct guesses while the image is still blurry and
-            unlock a 2x score multiplier that lights up the screen and kicks the
-            music into overdrive. Stay sharp and ride the streak.
-          </p>
-        </div>
-        <div class="sift-feature">
-          <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2"/><path d="M12 21v2"/><path d="M4.22 4.22l1.42 1.42"/><path d="M18.36 18.36l1.42 1.42"/><path d="M1 12h2"/><path d="M21 12h2"/><path d="M4.22 19.78l1.42-1.42"/><path d="M18.36 5.64l1.42-1.42"/></svg>
-          </div>
-          <h2>Day &amp; Night Modes</h2>
-          <p>
-            PIXEO knows what time it is. Play during the day for a bright,
-            upbeat LCD world with bouncy chiptune beats. Fire it up at night for
-            dark skies, mysterious vibes, and a whole different set of animals.
-          </p>
-        </div>
-        <div class="sift-feature">
-          <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-          </div>
-          <h2>Retro to the Core</h2>
-          <p>
-            Designed to look and feel like a classic 1980s handheld LCD console.
-            Real pixel fonts, NES-style color palettes, scanline overlays -
-            maximum nostalgia with modern puzzle game polish.
-          </p>
-        </div>
-        <div class="sift-feature">
-          <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-          </div>
-          <h2>Original Chiptune Soundtrack</h2>
-          <p>
-            Every sound is synthesized in real-time - no audio files. Day theme:
-            bright, 112 BPM, pure NES energy. Night theme: slower, moodier, with
-            cricket chirps layered in. Music speeds up as rounds get harder.
-          </p>
-        </div>
-        <div class="sift-feature">
-          <div class="feature-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/><path d="M20.66 8A10 10 0 0 0 14 2.05V8h6.66z"/></svg>
-          </div>
-          <h2>Compete Globally</h2>
-          <p>
-            Your high score gets submitted to Game Center leaderboards. Think
-            you've got top-tier pixel recognition skills? Prove it. Start with
-            29 hand-crafted pixel art animals across day and night modes.
-          </p>
+        <div>
+          <p class="label">PIXEO 2.0 preview</p>
+          <h2 id="how">How to play</h2>
+          <details name="steps" open data-shot="clue" data-alt="A blurry orange animal and four possible answers in PIXEO.">
+            <summary><span>01</span> Spot the first clue</summary>
+            <p>Is that orange patch a fox or a tiger? You can wait for the ears to appear, but the picture starts at 1,000 points and loses value as it sharpens.</p>
+          </details>
+          <details name="steps" data-shot="guess" data-alt="The fox comes into focus with 187 points left.">
+            <summary><span>02</span> Protect your hearts</summary>
+            <p>Tap the answer before the timer runs out. A wrong guess or a timeout costs one of your three hearts. Lose all three and the game ends.</p>
+          </details>
+          <details name="steps" data-shot="focus" data-alt="A parrot fills the screen with a 1,500-point Hyper-Focus reward.">
+            <summary><span>03</span> Double your points</summary>
+            <p>Guess three pictures early in a row to trigger Hyper-Focus. Keep answering early to earn double points and climb the Game Center leaderboard.</p>
+          </details>
+          <details name="steps" data-shot="languages" data-alt="The language selector with five languages and an automatic option.">
+            <summary><span>04</span> Pick your language</summary>
+            <p>In version 2.0, switch the menus and answers between English, Polish, German, French and Spanish. Your scores stay with you.</p>
+          </details>
         </div>
       </section>
 
-      <!-- CTA -->
-      <section class="sift-cta">
-        <h2>Sharpen Your Eyes</h2>
-        <p>Free to play. Available now on iPhone and iPad.</p>
-        <div class="actions actions-center">
-          <a
-            class="app-store-badge"
-            href="https://apps.apple.com/us/app/pixeo/id6760709081"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img
-              src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83"
-              alt="Download on the App Store"
-            />
+      <section class="packs wrap" aria-labelledby="packs">
+        <p class="label">Coming in version 2.0</p>
+        <h2 id="packs">180 pictures. Three packs.</h2>
+        <p>Play all 60 pictures in a pack before one repeats. Already own Food or Vehicles? The extra pictures are included with your pack.</p>
+        <div class="gallery">
+          <a href="images/pixeo/menu.webp" data-alt="The PIXEO pack menu with Animals selected.">
+            <img src="images/pixeo/panda.webp" alt="" width="503" height="504" loading="lazy" />
+            <h3>Animals</h3> <span>Included</span>
+          </a>
+          <a href="images/pixeo/food.webp" data-alt="A pink frosted donut in the Food pack.">
+            <img src="images/pixeo/donut.webp" alt="" width="506" height="504" loading="lazy" />
+            <h3>Food</h3> <span>In-app purchase</span>
+          </a>
+          <a href="images/pixeo/vehicles.webp" data-alt="A rocket launches in the Vehicles pack.">
+            <img src="images/pixeo/rocket.webp" alt="" width="504" height="504" loading="lazy" />
+            <h3>Vehicles</h3> <span>In-app purchase</span>
           </a>
         </div>
       </section>
 
-      <!-- Privacy link -->
-      <footer class="sift-footer">
-        <a href="pixeo-privacy.html">Privacy Policy</a>
-      </footer>
+      <section class="download" aria-labelledby="download">
+        <img src="images/pixeo/icon.webp" alt="" width="88" height="88" loading="lazy" />
+        <h2 id="download">Play PIXEO today</h2>
+        <p>Start with Animals for free on iPhone and iPad.</p>
+        <a class="gold" href="https://apps.apple.com/app/id6760709081">Download on the App Store <span aria-hidden="true">↗</span></a>
+        <small>Includes ads · Remove Ads, Food and Vehicles are sold separately.</small>
+      </section>
     </main>
+    <footer class="wrap">
+      <a href="index.html">Daniel Szlaski</a>
+      <a href="pixeo-privacy.html">Privacy policy</a>
+      <a href="contact.html">Contact</a>
+    </footer>
 
-    <script>
-      (function () {
-        const track = document.querySelector(".sift-carousel-track");
-        const slides = Array.from(track.children);
-        const prevBtn = document.querySelector(".sift-carousel-prev");
-        const nextBtn = document.querySelector(".sift-carousel-next");
-        const dotsContainer = document.querySelector(".sift-carousel-dots");
-        let current = 0;
-
-        slides.forEach(function (_, i) {
-          const dot = document.createElement("button");
-          dot.className = "sift-carousel-dot" + (i === 0 ? " active" : "");
-          dot.setAttribute("aria-label", "Go to screenshot " + (i + 1));
-          dot.addEventListener("click", function () {
-            goTo(i);
-          });
-          dotsContainer.appendChild(dot);
-        });
-
-        var dots = Array.from(dotsContainer.children);
-
-        function goTo(index) {
-          current = (index + slides.length) % slides.length;
-          track.style.transform = "translateX(-" + current * 100 + "%)";
-          dots.forEach(function (d, i) {
-            d.classList.toggle("active", i === current);
-          });
-        }
-
-        prevBtn.addEventListener("click", function () {
-          goTo(current - 1);
-        });
-        nextBtn.addEventListener("click", function () {
-          goTo(current + 1);
-        });
-
-        /* Touch swipe support */
-        var startX = 0;
-        var dx = 0;
-        track.addEventListener(
-          "touchstart",
-          function (e) {
-            startX = e.touches[0].clientX;
-          },
-          { passive: true },
-        );
-        track.addEventListener(
-          "touchmove",
-          function (e) {
-            dx = e.touches[0].clientX - startX;
-          },
-          { passive: true },
-        );
-        track.addEventListener("touchend", function () {
-          if (Math.abs(dx) > 40) goTo(current + (dx < 0 ? 1 : -1));
-          dx = 0;
-        });
-      })();
-    </script>
+    <dialog id="preview" aria-label="PIXEO screenshot">
+      <form method="dialog"><button aria-label="Close preview">×</button></form>
+      <img alt="" />
+    </dialog>
+    <dialog id="round" aria-labelledby="round-title">
+      <form method="dialog"><button aria-label="Close round">×</button></form>
+      <h2 id="round-title">Guess the picture</h2>
+      <canvas width="320" height="320" role="img" aria-label="Pixel art coming into focus"></canvas>
+      <p class="points"></p>
+      <div class="choices"></div>
+      <p class="result" role="status"></p>
+      <button class="gold" id="again" hidden>Next picture</button>
+    </dialog>
   </body>
 </html>
