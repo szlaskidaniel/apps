@@ -1,69 +1,80 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Sift — Tilt &amp; Sort Physics Puzzle for iPhone and iPad</title>
-    <meta name="description" content="Tilt your iPhone or iPad to spill the junk and keep the diamonds. Race the clock in five glass shapes and earn a perfect round in Sift, a free physics puzzle." />
-    <meta name="theme-color" content="#050520" />
-    <meta name="apple-itunes-app" content="app-id=6760543611" />
-    <link rel="canonical" href="https://danielszlaski.com/sift.html" />
-    <link rel="icon" href="images/sift/icon.png" />
-    <meta property="og:url" content="https://danielszlaski.com/sift.html" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Sift — Junk out. Gems in." />
-    <meta property="og:description" content="Tilt your iPhone or iPad. Can you spill the junk without losing a single diamond?" />
-    <meta property="og:image" content="https://danielszlaski.com/images/sift/bottle.jpg" />
-    <meta property="og:image:alt" content="Diamonds stay inside a tilted glass bottle as a doughnut and an apple tumble out." />
-    <meta name="twitter:card" content="summary" />
-    <link rel="stylesheet" href="sift.css" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sift — Tilt &amp; Sort Gems | Physics Puzzle for iPhone and iPad</title>
+    <meta name="description" content="Tilt your device or drag to pour the junk out of five glass shapes. Save the diamonds in Sift, a physics puzzle with free practice and timed runs.">
+    <meta name="theme-color" content="#041533">
+    <meta name="apple-itunes-app" content="app-id=6760543611">
+    <link rel="canonical" href="https://danielszlaski.com/sift.html">
+    <link rel="icon" href="images/sift/gem-icon.webp">
+    <meta property="og:url" content="https://danielszlaski.com/sift.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Sift — Spill the junk. Save the gems.">
+    <meta property="og:description" content="One bear. One diamond. Can you tip the jar just enough to spill the bear?">
+    <meta property="og:image" content="https://danielszlaski.com/images/sift/preview.jpg">
+    <meta property="og:image:alt" content="A teddy bear tumbles out of a glass jar while a blue diamond stays inside.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="game-pages.css">
+    <link rel="stylesheet" href="sift.css?version=43f64cd4">
+    <script defer src="game-gallery.js"></script>
   </head>
   <body>
-    <header class="wrap">
-      <a class="brand" href="sift.html" aria-current="page"><img src="images/sift/icon.png" alt="" width="44" height="44" />Sift</a>
-      <nav aria-label="Main"><a href="/">All apps</a><a href="#play">How to play</a><a href="contact.html">Contact</a></nav>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="sift.html" aria-current="page"><img src="images/sift/gem-icon.webp" alt="" width="44" height="44">Sift</a>
+        <nav aria-label="Main"><a href="/">All apps</a><a href="#play">How to play</a><a href="contact.html">Contact</a></nav>
+      </div>
     </header>
     <main>
-      <section class="hero wrap" aria-labelledby="headline">
-        <div>
-          <p class="label">A tilt-controlled physics puzzle</p>
-          <h1 id="headline">Junk out.<br /><span>Gems in.</span></h1>
-          <p class="intro">Tilt your iPhone or iPad to spill the clutter. Can you keep every diamond in the glass?</p>
-          <a class="download" href="https://apps.apple.com/app/id6760543611">Get Sift on the App Store <span aria-hidden="true">↗</span></a>
-          <p class="fine">Free to play · Optional one-time unlock</p>
+      <section class="cavern" aria-labelledby="headline">
+        <div class="hero wrap">
+          <div class="copy">
+            <p class="label">Physics puzzle for iPhone &amp; iPad</p>
+            <h1 id="headline">Spill the junk.<br><span>Save the gems.</span></h1>
+            <p class="intro">Tilt your device or drag with one finger. Can you tip the jar just enough to let the bear out and keep the diamond in?</p>
+            <a class="download" href="https://apps.apple.com/app/id6760543611">Get Sift on the App Store <span aria-hidden="true">↗</span></a>
+            <p class="fine">Free to play · Optional one-time unlock</p>
+          </div>
+          <img class="catch" src="images/sift/catch.webp" width="1150" height="1150" alt="A bear and a doughnut tumble out of the jar as the diamond catches on the glass." fetchpriority="high">
         </div>
-        <img class="art" src="images/sift/bottle.jpg" width="1254" height="1254" alt="A tilted glass bottle keeps six diamonds inside as a teddy bear, apple and doughnut tumble out." fetchpriority="high" />
       </section>
-      <section id="play" class="wrap" aria-labelledby="guide">
+      <section class="guide wrap" id="play" aria-labelledby="guide-title">
         <p class="label">How to play</p>
-        <h2 id="guide">Find the right angle.</h2>
-        <div class="steps">
+        <h2 id="guide-title">It’s all in the angle.</h2>
+        <div class="gallery">
           <article>
-            <img class="art" src="images/sift/clutter.jpg" alt="" width="840" height="840" loading="lazy" />
-            <h3>Tilt to pour</h3>
-            <p>Tip the glass until the first piece of junk slips out. Ease back before a diamond follows.</p>
-            <a href="images/sift/IMG_6269.jpg" data-alt="Round six, with a rock and a shoe spilling out of a narrow flask." aria-label="View gameplay for Tilt to pour">View gameplay <span aria-hidden="true">↗</span></a>
+            <a href="images/sift/practice.webp" aria-label="Enlarge the practice screenshot">
+              <img src="images/sift/practice.webp" width="828" height="1699" loading="lazy" alt="Practice jar with a bear at the rim and a single blue gem inside.">
+            </a>
+            <h3>Try a slow pour</h3>
+            <p>Practice for free without a timer. Drag up to pour, slide sideways to steer and lift your finger to catch the diamond.</p>
           </article>
           <article>
-            <img class="art" src="images/sift/diamond.jpg" alt="" width="840" height="840" loading="lazy" />
-            <h3>Save every gem</h3>
-            <p>Watch for balloons as they float toward the rim. Clear the glass without losing a diamond to earn a perfect round bonus.</p>
-            <a href="images/sift/IMG_6268.jpg" data-alt="Round four, with diamonds, bears, rocks and a balloon inside a bottle." aria-label="View gameplay for Save every gem">View gameplay <span aria-hidden="true">↗</span></a>
+            <a href="images/sift/flask.webp" aria-label="Enlarge the flask screenshot">
+              <img src="images/sift/flask.webp" width="828" height="1699" loading="lazy" alt="Round six in the narrow-necked Erlenmeyer flask with three gems remaining and a balloon.">
+            </a>
+            <h3>Find a new grip</h3>
+            <p>The glass changes every five rounds. Let balloons float up the neck, ease bombs out gently and shake or tap to free stuck pieces.</p>
           </article>
           <article>
-            <img class="art" src="images/sift/clock.jpg" alt="" width="840" height="840" loading="lazy" />
-            <h3>Beat the clock</h3>
-            <p>Finish early for extra points. The glass changes shape every five rounds, from a narrow bottle to a wide beaker.</p>
-            <a href="images/sift/IMG_6270.jpg" data-alt="Round eight, with 93 seconds remaining and a diamond near the rim." aria-label="View gameplay for Beat the clock">View gameplay <span aria-hidden="true">↗</span></a>
+            <a href="images/sift/balloons.webp" aria-label="Enlarge the timed round screenshot">
+              <img src="images/sift/balloons.webp" width="828" height="1699" loading="lazy" alt="A timed round with five gems and 17 pieces of junk in a bulb-shaped jar.">
+            </a>
+            <h3>Go for a perfect round</h3>
+            <p>Clear the junk with at least one gem left to move on. Keep them all for a perfect round bonus. Every second left adds points.</p>
           </article>
         </div>
       </section>
       <section class="offer wrap" aria-labelledby="offer-title">
+        <img src="images/sift/treasure.webp" width="560" height="560" loading="lazy" alt="">
         <div>
-          <h2 id="offer-title">Three free plays a day.</h2>
-          <p>When the jar gets dusty, watch a rewarded ad to refill your plays once a day. Or unlock unlimited, ad-free play with a single purchase.</p>
+          <p class="label">Daily challenge</p>
+          <h2 id="offer-title">Save three gems a day.</h2>
+          <p>Keep three gems across completed rounds to build your streak. You get three free timed runs each day and can watch an optional ad once a day for three more, when available. A single purchase unlocks unlimited ad-free runs.</p>
+          <a class="download" href="https://apps.apple.com/app/id6760543611">Get Sift <span aria-hidden="true">↗</span></a>
         </div>
-        <a class="download" href="https://apps.apple.com/app/id6760543611">Get Sift <span aria-hidden="true">↗</span></a>
       </section>
     </main>
     <footer class="wrap">
@@ -71,29 +82,5 @@
       <a href="sift-privacy.html">Privacy policy</a>
       <a href="mailto:apps@danielszlaski.com?subject=Sift">Sift support</a>
     </footer>
-    <dialog aria-labelledby="caption">
-      <form method="dialog"><button aria-label="Close gameplay screenshot" autofocus>×</button></form>
-      <img width="1260" height="2736" alt="" />
-      <p id="caption"></p>
-    </dialog>
-    <script>
-      const viewer = document.querySelector("dialog");
-      if (viewer.showModal) {
-        const image = viewer.querySelector("img");
-        for (const link of document.querySelectorAll("[data-alt]")) {
-          link.addEventListener("click", event => {
-            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-            event.preventDefault();
-            image.src = link.href;
-            image.alt = link.dataset.alt;
-            document.querySelector("#caption").textContent = link.closest("article").querySelector("h3").textContent;
-            viewer.showModal();
-          });
-        }
-        viewer.addEventListener("click", event => {
-          if (event.target === viewer) viewer.close();
-        });
-      }
-    </script>
   </body>
 </html>
