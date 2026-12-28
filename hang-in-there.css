@@ -24,12 +24,12 @@ body { margin: 0; color: var(--ink); background: var(--paper); font: 650 18px/1.
 img:not([hidden]) { display: block; max-width: 100%; height: auto }
 a { color: inherit; text-decoration: none }
 :focus-visible { outline: 4px solid #2279f0; outline-offset: 5px }
-h1, h2, h3, figure, p, ol { margin: 0 }
+h1, h2, h3, p, ol { margin: 0 }
 .wrap { width: min(89%, 1180px); margin-inline: auto }
-.bar, .brand, nav, .all, .actions, .button, .viewer-controls { display: flex; align-items: center }
+.bar, .brand, nav, .all, .actions, .button { display: flex; align-items: center }
 .bar { justify-content: space-between; padding-block: 15px; gap: 20px }
 header { border-bottom: var(--line) }
-.brand, .button, h2, h3, .badge, .steps li::before, .policy h1 {
+.brand, .button, h2, h3, .badge, .steps li::before, .policy h1, .world-intro h1, .neighbors a {
   font: var(--display);
   text-transform: uppercase;
 }
@@ -84,7 +84,7 @@ nav a:hover { color: var(--red) }
   letter-spacing: .045em;
   border-radius: 50px;
 }
-h1 img { width: 94%; margin: 3% auto 4%; filter: drop-shadow(0 6px 2px #79240055) }
+.hero h1 img { width: 94%; margin: 3% auto 4%; filter: drop-shadow(0 6px 2px #79240055) }
 .lead { font-size: clamp(18px, 1.7vw, 29px); line-height: 1.32; font-weight: 900; letter-spacing: -.025em }
 .actions { margin-top: 5%; justify-content: center; gap: clamp(12px, 1.4vw, 22px) }
 .button {
@@ -107,7 +107,7 @@ h1 img { width: 94%; margin: 3% auto 4%; filter: drop-shadow(0 6px 2px #79240055
 h2 { font-size: clamp(37px, 4.7vw, 72px); letter-spacing: -.025em; text-wrap: balance }
 em { color: var(--red) }
 h3 { font-size: clamp(23px, 2.1vw, 32px); margin: 23px 0 8px }
-.steps, .worlds {
+.steps, .worlds, .features {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 42px 3%;
@@ -130,20 +130,20 @@ h3 { font-size: clamp(23px, 2.1vw, 32px); margin: 23px 0 8px }
   background: var(--paper);
   box-shadow: 0 3px var(--ink);
 }
-.steps img, .worlds img {
+.steps img, .worlds img, .world-intro img {
   width: 100%;
   border-radius: 20px;
   border: var(--line);
   box-shadow: 0 5px var(--ink);
 }
 .steps p { padding: 0 3%; text-wrap: pretty }
-#worlds { background: var(--ink); color: var(--paper) }
-#worlds em, .worlds a:hover h3 { color: var(--yellow) }
+#worlds, .hazards { background: var(--ink); color: var(--paper) }
+#worlds em, .hazards em, .worlds a:hover h3 { color: var(--yellow) }
 .summary, .note { max-width: 65ch; text-wrap: balance; margin: 20px auto 0 }
 .worlds img { border-color: var(--paper); box-shadow: 0 5px #0e050c }
-.worlds a, figure a { display: block; position: relative; cursor: zoom-in }
-.worlds a::after, figure a::after {
-  content: "↗";
+.worlds a { display: block; position: relative }
+.worlds a::after {
+  content: "→";
   font: bold 24px/36px Arial, sans-serif;
   text-align: center;
   border-radius: 50%;
@@ -157,41 +157,76 @@ h3 { font-size: clamp(23px, 2.1vw, 32px); margin: 23px 0 8px }
 }
 .worlds a:hover img { border-color: var(--yellow) }
 .worlds h3 { font-size: clamp(22px, 1.85vw, 27px) }
-.worlds p, figcaption, .note { font-size: 16px }
-.modes { display: grid; grid-template-columns: 1.15fr 1fr; gap: 6%; align-items: center; text-align: left; margin-top: 48px }
-.modes h3:first-child { margin-top: 0 }
-figure img { border: 9px solid var(--ink); border-radius: 24px }
-figcaption { margin-top: 12px; text-align: center }
+.worlds p, .features p, .note { font-size: 16px; text-wrap: pretty }
+.features svg {
+  background: var(--yellow);
+  padding: 9px;
+  border-radius: 50%;
+  border: var(--line);
+  box-shadow: 0 3px var(--ink);
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  width: 58px;
+  height: 58px;
+}
+.features h3 { margin-top: 12px }
 .note { margin-top: 48px; font-weight: 800 }
 footer { background: var(--yellow); border-top: var(--line) }
 footer .bar { padding-block: 28px }
 footer .brand { font-size: 22px }
 
-/* Shared screenshot viewer created by game-gallery.js */
-body:has(dialog[open]) { overflow: hidden }
-dialog { border: 0; padding: 0; color: white; background: transparent; max-height: 98dvh }
-dialog::backdrop { background: #1d0e19f5 }
-dialog img:not([hidden]) {
-  margin: auto;
-  width: auto;
-  max-width: 90vw;
-  max-height: calc(94vh - 74px);
-  max-height: calc(94dvh - 74px);
-  touch-action: pan-y pinch-zoom;
-  border-radius: 16px;
+/* World guides */
+.world-intro {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: center;
+  gap: 5%;
+  text-align: left;
 }
-.viewer-controls { justify-content: center; gap: 16px; padding: 14px }
-.viewer-controls button {
-  cursor: pointer;
-  width: 44px;
-  height: 44px;
-  border: 0;
-  border-radius: 50%;
-  background: var(--paper);
+.world-intro h1 {
+  font-size: clamp(42px, 5vw, 72px);
+  letter-spacing: -.025em;
+  margin: 14px 0 18px;
+  text-wrap: balance;
+}
+.world-intro p { text-wrap: pretty }
+.world-intro .badge { background: var(--red); transform: rotate(-2deg) }
+.hazards .section { padding-block: clamp(36px, 3.5vw, 60px) }
+.hazards h2 { font-size: clamp(35px, 3.5vw, 54px) }
+.hazards .features {
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  max-width: 1000px;
+  margin: 34px auto 0;
+  text-align: left;
+}
+.hazards .features > div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: start;
+  column-gap: 18px;
+}
+.hazards svg { grid-row: span 2; border-color: var(--paper); box-shadow: 0 3px #0e050c }
+.hazards h3 { margin-top: 0 }
+.neighbors { justify-content: space-between; padding-block: 32px }
+.neighbors a { display: flex; align-items: center; gap: 12px; font-size: clamp(18px, 2vw, 26px) }
+.neighbors a:last-child { text-align: right }
+.neighbors span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 42px;
+  height: 42px;
+  background: var(--yellow);
   color: var(--ink);
-  font: bold 24px Arial;
+  border: var(--line);
+  border-radius: 50%;
+  box-shadow: 0 3px var(--ink);
+  font: bold 24px/1 Arial, sans-serif;
 }
-.viewer-controls button:hover { background: var(--yellow) }
+.neighbors a:hover span, .worlds a:hover::after { background: white }
 
 .policy { width: min(89%, 740px); margin: 60px auto 90px; font-weight: 550; line-height: 1.68 }
 .policy h1 { font-size: clamp(38px, 6vw, 70px) }
@@ -210,7 +245,7 @@ dialog img:not([hidden]) {
   .button { padding: 0 .76em; font-size: 15px; gap: 7px }
   .intro { width: 42%; margin-left: 1% }
   .steps, .worlds { column-gap: 2.6% }
-  .modes { gap: 4% }
+  .world-intro { grid-template-columns: 1.1fr 1fr; gap: 4% }
   body { font-size: 16px }
   .worlds { grid-template-columns: repeat(2, 1fr) }
 }
@@ -230,10 +265,15 @@ dialog img:not([hidden]) {
     margin-top: 18px;
     mask-image: linear-gradient(transparent, black 3%);
   }
-  h1 img { width: 85% }
+  .hero h1 img { width: 85% }
   .actions { margin-top: 20px }
   .button { height: 46px; border-width: 2px; padding: 0 1em; border-radius: 11px; font-size: 16px }
-  .modes { display: flex; flex-direction: column; gap: 32px; width: min(100%, 530px); margin: 32px auto 0 }
+  .world-intro { grid-template-columns: 1fr; gap: 30px; max-width: 560px; padding-block: 32px; text-align: center }
+  .world-intro h1 { margin-block: 12px }
+  .features, .hazards .features { grid-template-columns: 1fr; gap: 28px; max-width: 540px; margin: 30px auto 0; text-align: left }
+  .features > div { display: grid; grid-template-columns: auto 1fr; column-gap: 18px }
+  .features svg { grid-row: span 2 }
+  .features h3 { margin-top: 0 }
   .steps { grid-template-columns: 1fr; max-width: 540px; gap: 26px }
   .steps li { display: grid; grid-template-columns: 35% 1fr; column-gap: 6%; text-align: left }
   .steps img { grid-row: span 2; align-self: start }
@@ -247,6 +287,11 @@ dialog img:not([hidden]) {
   .wrap { width: 90% }
   .worlds { grid-template-columns: 1fr; gap: 32px }
   .worlds h3 { margin-top: 18px }
+  .neighbors { padding-block: 24px; gap: 16px }
+  .neighbors a { font-size: 16px; gap: 8px }
+  .neighbors span { flex-basis: 34px; height: 34px; border-width: 2px; font-size: 20px }
+  .features svg { width: 46px; height: 46px; padding: 7px; border-width: 2px }
+  .features > div, .hazards .features > div { column-gap: 12px }
   .policy { margin-block: 40px 55px }
   .policy h2 { font-size: 24px }
   .hero { background: #ffba32 }
@@ -255,7 +300,9 @@ dialog img:not([hidden]) {
 @media (max-width: 370px) {
   .brand { font-size: 19px }
   .bar { gap: 8px }
-  .all { padding-inline: 9px }
+  .all { padding-inline: 9px; gap: 5px; font-size: 13px; white-space: nowrap }
+  header .brand { font-size: 18px; gap: 5px }
+  header .brand img { width: 32px }
   .button { font-size: 14px; padding: 0 .75em }
   .lead { font-size: 16px }
   .steps li { grid-template-columns: 32% 1fr; gap: 5px 5% }
