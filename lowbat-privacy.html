@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy - LowBat</title>
   <link rel="canonical" href="https://danielszlaski.com/lowbat-privacy.html">
-  <meta name="description" content="Privacy policy for LowBat - smart home battery levels at a glance for iOS.">
+  <meta name="description" content="How LowBat handles HomeKit and Philips Hue battery readings, manual devices, iCloud sync with Pro, and your choices for sharing and deleting data.">
+  <link rel="icon" href="images/lowbat/icon-2.png">
   <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="light-theme.css" />
-    <meta name="theme-color" content="#ffffff" />
+  <link rel="stylesheet" href="light-theme.css">
+  <meta name="theme-color" content="#ffffff">
 </head>
 <body class="site-light">
   <header class="site-header">
@@ -21,20 +22,24 @@
 
   <main class="legal">
     <h1>LowBat - Privacy Policy</h1>
-    <p><strong>Last Updated: September 14, 2026</strong></p>
+    <p><strong>Last Updated: December 30, 2026</strong></p>
 
     <section>
       <p>
-        This Privacy Policy describes how the mobile application <strong>LowBat</strong> ("the App"), developed
-        by Daniel Szlaski ("we", "us", or "our"), handles information when you use the App. LowBat is
-        distributed exclusively through the Apple App Store for iOS devices.
+        This policy describes how Daniel Szlaski (“we”) handles information when you use
+        <strong>LowBat</strong> on iPhone or iPad. The sections on manual devices, list sharing and
+        <a href="#icloud">iCloud sync</a> apply starting with LowBat 2.0.
       </p>
 
-      <h2>1. Information We Collect</h2>
+      <h2>1. How LowBat Handles Your Data</h2>
       <p>
-        <strong>LowBat does not upload your accessory battery data to us.</strong>
-        The App has no accounts, no sign-up, no analytics, no advertising, and no tracking of any kind.
-        Battery monitoring and alert processing run on your device and your local network. The Hue discovery fallback and App Store purchases described below use third-party services.
+        <strong>LowBat does not send your battery data to us.</strong> It checks batteries and
+        processes alerts on your device. We do not require sign-up, sell your data, show ads,
+        use analytics or track you.
+      </p>
+      <p>
+        LowBat saves your changes on your device. With LowBat Pro, it also uses your Apple Account
+        to sync manual entries and selected settings through iCloud when available.
       </p>
 
       <h2>2. Philips Hue Bridge</h2>
@@ -50,58 +55,98 @@
 
       <h2>3. HomeKit Data</h2>
       <p>
-        If you grant LowBat access to HomeKit, the App reads battery-level characteristics from your
+        If you grant LowBat access to HomeKit, the app reads battery-level characteristics from your
         HomeKit accessories using Apple's HomeKit framework. LowBat processes these readings on your device and does not upload them to a LowBat server.
         Apple's handling of HomeKit data is governed by
         <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple's Privacy Policy</a>.
       </p>
 
-      <h2>4. Notifications and Live Activities</h2>
+      <h2 id="icloud">4. iCloud Sync with LowBat Pro</h2>
+      <p>
+        Starting with version 2.0, LowBat Pro automatically uses Apple’s iCloud key-value storage
+        to keep the following information up to date across your devices signed in to the same Apple Account.
+      </p>
+      <ul>
+        <li>Manual device names and rooms, the battery percentage or status you enter, and the time of the last check.</li>
+        <li>Battery types and quantities, replacement and recharge dates, and the number of spare batteries in your drawer.</li>
+        <li>Alert thresholds, muted alerts, hidden devices, device icons and your comic theme.</li>
+      </ul>
+      <p>
+        LowBat syncs device identifiers, edit times and revision identifiers to match changes.
+        For connected accessories, it may also sync a matching code (a hash) calculated from the
+        accessory name, room and manufacturer. This lets LowBat recognize the same accessory on
+        another device without syncing those three fields as text.
+      </p>
+      <p>
+        <strong>LowBat excludes automatic HomeKit and Hue readings, their history and Hue Bridge
+        credentials from iCloud sync.</strong> Pair your bridge separately on each device.
+        We do not have access to your iCloud records. Apple’s handling of iCloud data is covered by
+        <a href="https://www.apple.com/legal/privacy/">Apple’s Privacy Policy</a>.
+      </p>
+      <p>
+        If iCloud is unavailable, LowBat saves edits locally and retries later. If Pro becomes
+        inactive, syncing stops and the local copy remains. When syncing resumes, the latest edit
+        to each setting wins. If LowBat detects a change of Apple Account, it pauses syncing until
+        you confirm <strong>Resume sync</strong> in LowBat’s iCloud sync settings. Resuming merges
+        local changes with the current account.
+      </p>
+
+      <h2>5. Notifications and Live Activities</h2>
       <p>
         LowBat can send local notifications when an accessory drops below your chosen battery threshold.
         These notifications are generated and delivered entirely on your device. No push notification
         server is involved, and no remote notification device tokens are transmitted by LowBat. Live Activities are also created and updated locally on your device, without a LowBat server. Updates depend on iOS scheduling and accessory availability.
       </p>
 
-      <h2>5. Widgets</h2>
+      <h2>6. Widgets</h2>
       <p>
-        Home Screen and Lock Screen widgets read the battery snapshot stored locally by the app and render on your device. Widget data is not transmitted off-device.
+        Home Screen and Lock Screen widgets read a local snapshot saved by LowBat. This can include
+        manual entries and preferences synced through iCloud. The widgets display this information on your device.
       </p>
 
-      <h2>6. Third-Party Services</h2>
+      <h2>7. Other Services and Sharing</h2>
       <p>
-        LowBat does not use any third-party analytics, advertising, or tracking SDKs. The App is built
-        with native Apple frameworks and local networking for Hue battery readings. Hue bridge discovery may use the Philips service described above. Optional in-app purchases are handled by Apple through the App Store; LowBat does not receive your payment card details.
+        Philips Hue may help locate your bridge as described in section 2. Apple handles
+        purchases through the App Store. We do not receive your payment card details.
+      </p>
+      <p>
+        If you share a replacement list, the app or recipient you choose may receive device names,
+        rooms, battery types, quantities and readings. A shared shopping list includes the battery
+        types and quantities to buy. You decide whether to share a list and where to send it.
       </p>
 
-      <h2>7. Data Sharing</h2>
+      <h2>8. Managing and Deleting Data</h2>
       <p>
-        We do not sell, share, or transfer your data to any third parties, because we do not receive
-        your accessory battery data in the first place. Battery data processed by LowBat stays on your device and local network. Third-party discovery and purchase services operate as described above.
+        To remove a manual device and its history, open its details, choose
+        <strong>Delete manual device</strong> and confirm <strong>Delete</strong>.
+        When sync is active, LowBat sends that change to iCloud so it can reach your other devices.
+        LowBat keeps a record of the deletion, including the identifier and edit time, to prevent
+        an older copy from restoring the entry.
       </p>
-
-      <h2>8. Data Retention</h2>
       <p>
-        Configuration (such as your selected notification threshold and the local Hue Bridge credentials)
-        is stored on your device for as long as the App is installed. Deleting the App removes this data.
+        Deleting LowBat from one device does not delete copies on other devices or request deletion
+        of synced records in iCloud. Synced entries may return if you reinstall LowBat and resume sync.
+        To review the controls available for your device, see
+        <a href="https://support.apple.com/en-us/118225">Apple’s guide to managing iCloud sync</a>.
+        We cannot delete records from your Apple Account on your behalf.
       </p>
 
       <h2>9. Children's Privacy</h2>
       <p>
-        LowBat does not knowingly collect information from anyone, including children. The App collects
-        no personal data at all.
+        We do not knowingly collect personal information from children. Avoid including personal
+        or sensitive information in device names or room labels.
       </p>
 
       <h2>10. Changes to This Policy</h2>
       <p>
         We may update this Privacy Policy from time to time. Any changes will be reflected on this page
-        with an updated "Last Updated" date. Continued use of the App after changes constitutes
+        with an updated "Last Updated" date. Continued use of the app after changes constitutes
         acceptance of the revised policy.
       </p>
 
       <h2>11. Contact</h2>
       <p>
-        If you have questions or concerns about this Privacy Policy, please contact us at:
+        For privacy questions or help removing your data, contact us using the details below.
       </p>
       <p>
         Daniel Szlaski<br>
