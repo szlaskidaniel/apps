@@ -45,12 +45,22 @@ footer a:first-child { margin-right: auto; }
 h1 { font-size: min(8.65vw, 118px); line-height: .96; margin: 22px 0 28px; }
 h1 em { color: var(--gold); }
 .lead { color: #e1e9e2; max-width: 22em; font-size: clamp(18px, 1.55vw, 21px); line-height: 1.5; text-wrap: balance; }
+.actions, .stores {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.actions { margin-top: 32px; }
+.google-play { display: block; width: 184px; border-radius: 9px; }
+.google-play:hover { transform: translateY(-2px); }
+/* Align the visible badge, excluding the transparent padding in the store artwork. */
+.google-play img { display: block; width: 115%; height: auto; margin: -7.3% -7.5%; }
 #watch {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  margin-top: 32px;
-  padding: 16px 26px;
+  padding: 16px 22px;
   border: none;
   border-radius: 40px;
   background: var(--gold);
@@ -127,7 +137,10 @@ dialog button:focus-visible { outline-offset: -3px; }
   .label span { font-size: 20px; }
   h1 { font-size: min(16vw, 88px); margin: 14px 0 18px; }
   .lead { font-size: 1.06rem; }
-  #watch { margin-top: 22px; padding: 14px 20px; font-size: .96rem; }
+  .actions, .stores { justify-content: center; }
+  .actions { margin-top: 24px; }
+  .google-play { width: 173px; }
+  #watch { padding: 14px 20px; font-size: .96rem; }
   .fine { margin-top: 12px; font-size: .75rem; text-wrap: balance; }
   .hand { width: min(106%, 410px); margin-top: 24px; }
   #practice, .info { grid-template-columns: 1fr; gap: 36px; padding: 48px 0; }
