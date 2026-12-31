@@ -86,6 +86,29 @@ nav a:hover { color: var(--red) }
 }
 .hero h1 img { width: 94%; margin: 3% auto 4%; filter: drop-shadow(0 6px 2px #79240055) }
 .lead { font-size: clamp(18px, 1.7vw, 29px); line-height: 1.32; font-weight: 900; letter-spacing: -.025em }
+.stores {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 1.5vw, 24px);
+  margin-top: 5%;
+}
+.google-play {
+  display: block;
+  width: min(52%, clamp(170px, 14vw, 220px));
+  border-radius: 10px;
+}
+.google-play:hover { transform: translateY(-2px) }
+/* Keep the badge's transparent padding outside the clickable area. */
+.google-play img:not([hidden]) { width: 115%; max-width: none; margin: -7.3% -7.5%; pointer-events: none }
+.ios-status {
+  border-left: 2px solid #27172155;
+  padding-left: clamp(14px, 1.5vw, 24px);
+  font-size: clamp(12px, 1vw, 16px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+.ios-status strong { display: block; font-size: 1.65em; font-weight: 900 }
 .actions { margin-top: 5%; justify-content: center; gap: clamp(12px, 1.4vw, 22px) }
 .button {
   gap: .55em;
